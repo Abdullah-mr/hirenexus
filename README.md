@@ -6,3 +6,9 @@ Homepage for HireNexus (working name), a recruitment and Australian skilled-migr
 - The brand name is set once in the `BRAND` constant at the top of the script, so renaming updates the whole page.
 - Dashed boxes are placeholder slots for photos and videos, each labelled with what goes there and its aspect ratio.
 - Contact details, job listings and stats are placeholders until the client confirms them.
+
+## Hero video
+
+The homepage hero plays `assets/hero.mp4` (muted, looping) with `assets/hero-poster.jpg` shown while it loads. To use the client's own footage, replace those two files with the same names. Keep the video short (10 to 20 seconds), without audio, and under about 5 MB.
+
+The current clip is "Workers welding heavy metal in a factory" from Mixkit (https://mixkit.co/free-stock-video/workers-welding-heavy-metal-in-a-factory-47755/), used under the free Mixkit Stock Video License (https://mixkit.co/license/#videoFree).
