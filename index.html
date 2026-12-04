@@ -1,0 +1,490 @@
+<title>HireNexus Homepage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident business site, colours matched to the reference site with less black
+   IDEA a route map: people travel from anywhere to the right job; every section is a stop on that route
+   PICTURE hero video slot carrying an illustrated route-arc poster from the world into Australia
+   COLOUR white ground, charcoal #16171b, bright cyan #01f6fe actions, teal #0ac0c6 fields, pale cyan #abf8fd, yellow #fed136 accent
+   TYPE League Spartan display + Inter text
+   LAYOUT laptop: full-bleed hero with title bottom-left and search card; phone: stacked title, slot, search */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121317);
+--ink:light-dark(#16171b,#eef3f5);
+--mute:light-dark(#4d5560,#a7b0b8);
+--line:light-dark(#e2e8ee,#2a2d33);
+--soft:light-dark(#edf2f6,#1d1f24);
+--cobalt:light-dark(#08868b,#01f6fe);
+--cobalt-d:#16171b;
+--coral:#01f6fe;--yellow:#fed136;--pale:#abf8fd;--dark:#16171b;
+--mint:#0ac0c6;
+--mint-s:light-dark(#e3fafb,#0f2a2c);
+--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"League Spartan",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+.head p{max-width:520px;color:var(--mute);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;white-space:nowrap}
+.btn.pri{background:var(--coral);color:#16171b}
+.btn.pri:hover{background:#16171b;color:#01f6fe}
+.hero .btn.pri:hover,.ban.b .btn:hover{background:#fff;color:#16171b}
+.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+/* placeholder media slot */
+.slot{position:relative;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--cobalt) 9%,var(--soft)) 0 14px,var(--soft) 14px 28px);border:2px dashed color-mix(in srgb,var(--cobalt) 40%,transparent);border-radius:18px;color:var(--cobalt);overflow:hidden}
+.slot span{background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;margin:10px;box-shadow:0 1px 0 var(--line)}
+.slot svg{width:34px;height:34px;display:block;margin:0 auto 6px}
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.nav{display:flex;align-items:center;gap:24px;max-width:1240px;margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "League Spartan",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:980px){.links{display:none}.nav .btn{margin-left:auto}}
+/* hero */
+.hero{position:relative;background:var(--cobalt-d);color:var(--on);overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media svg{width:100%;height:100%;display:block}
+.hero-tag{position:absolute;top:18px;right:max(5vw,16px);background:#fff;color:#16171b;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.hero-in{position:relative;max-width:1240px;margin-inline:auto;padding-block:clamp(90px,12vw,170px) 48px;display:grid;gap:36px}
+.hero h1{font-size:clamp(40px,6.4vw,80px);font-weight:700;max-width:13ch}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:560px;opacity:.92}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{color:#fff}
+.search{background:var(--bg);color:var(--ink);border-radius:20px;padding:10px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;max-width:820px;box-shadow:0 18px 40px -20px #000a}
+.search label{display:flex;flex-direction:column;padding:6px 14px;border-radius:12px;background:var(--soft)}
+.search small{font-size:13px;color:var(--mute);font-weight:600}
+.search input,.search select{border:0;background:transparent;font:16px Inter,sans-serif;color:var(--ink);padding:2px 0;outline:none;width:100%}
+.search .btn{height:100%;border-radius:14px;background:#fed136;color:#16171b}
+.search .btn:hover{background:#16171b;color:#fed136}
+#searchNote{font-size:14px;opacity:.9}
+@media(max-width:700px){.search{grid-template-columns:minmax(0,1fr)}}
+/* audience */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.path{border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.path .slot{aspect-ratio:4/3;border-radius:0;border-width:0 0 2px}
+.path div.t{padding:22px;display:grid;gap:10px;flex:1}
+.path p{color:var(--mute)}
+.path a.go{font-weight:600;color:var(--cobalt);text-decoration:none;margin-top:auto}
+@media(max-width:820px){.paths{grid-template-columns:minmax(0,1fr)}.path{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.path .slot{aspect-ratio:auto;border-width:0 2px 0 0}}
+@media(max-width:520px){.path{grid-template-columns:minmax(0,1fr)}.path .slot{aspect-ratio:16/9;border-width:0 0 2px}}
+/* quick actions */
+.quick{background:var(--soft)}
+.qgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;display:grid;gap:10px;align-content:start;transition:transform .15s}
+.q:hover{transform:translateY(-3px);border-color:var(--cobalt)}
+.q i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--mint-s);color:var(--cobalt);font-style:normal}
+.q i svg{width:22px;height:22px}
+.q b{font-size:15px;line-height:1.3}
+.q small{color:var(--mute);font-size:13px}
+@media(max-width:1060px){.qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* process */
+.process{background:linear-gradient(135deg,#0ac0c6,#01e0e8);color:#16171b}
+.process .head p{color:#16171b}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:28px;border-top:3px dashed #16171b55}
+.step{position:relative;display:grid;gap:14px;align-content:start}
+.dot{width:58px;height:58px;border-radius:50%;background:#16171b;color:#01f6fe;display:grid;place-items:center;font:700 22px "League Spartan",sans-serif;box-shadow:0 0 0 8px #0ac0c6}
+.step p{color:#16171b}
+.step .slot{aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#ffffff40 0 14px,#ffffff20 14px 28px);border-color:#16171b55;color:#16171b}
+.step .slot span{background:#fff;color:#16171b}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:28px;right:auto;top:30px;bottom:30px;border-top:0;border-left:3px dashed #16171b55}.step{grid-template-columns:58px minmax(0,1fr);column-gap:18px}.step>*:not(.dot){grid-column:2}.step .dot{grid-row:1/span 3}}
+/* divisions */
+.divs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.div{border-radius:18px;overflow:hidden;border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column}
+.div .slot{aspect-ratio:3/2;border-radius:0;border-width:0 0 2px}
+.div .t{padding:16px 18px 20px;display:grid;gap:6px}
+.div p{color:var(--mute);font-size:15px}
+.div:hover h3{color:var(--cobalt)}
+@media(max-width:1000px){.divs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.divs{grid-template-columns:minmax(0,1fr)}}
+/* visas */
+.visa{background:var(--mint-s)}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.v{background:var(--bg);border-radius:16px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;text-decoration:none;border:1px solid transparent}
+.v:hover{border-color:var(--mint)}
+.v em{grid-row:1/span 2;font:700 15px "League Spartan",sans-serif;font-style:normal;background:var(--mint);color:#16171b;border-radius:10px;padding:10px 0;width:64px;text-align:center;height:fit-content;white-space:nowrap}
+.v p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+/* banners */
+.banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ban{border-radius:24px;padding:32px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;color:#fff}
+.ban.a{background:#abf8fd;color:#16171b}.ban.b{background:#16171b}
+.ban.a .slot{color:#16171b;border-color:#16171b44}
+.ban.a .ctas .btn.ghost{color:#16171b}
+:root[data-theme=dark] .ban.b{background:#23252b}
+.ban p{opacity:.92;margin-block:10px 18px}
+.ban h3{font-size:clamp(24px,2.6vw,32px)}
+.ban .slot{aspect-ratio:1;background:repeating-linear-gradient(135deg,#ffffff22 0 14px,#ffffff0c 14px 28px);border-color:#ffffff77;color:#fff}
+.ban .slot span{background:#fff;color:#16171b}
+.ban .btn{background:#fff;color:#16171b}
+.ban .ctas .btn.ghost{background:transparent;color:#fff}
+.ban.b .btn:not(.ghost){background:#01f6fe}
+@media(max-width:1000px){.banners{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ban{grid-template-columns:minmax(0,1fr);padding:24px}.ban .slot{aspect-ratio:16/9}}
+/* jobs */
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.job{border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.job b{font-size:17px}
+.job .meta{color:var(--mute);font-size:14px}
+.job .pay{font-weight:600;white-space:nowrap;color:var(--cobalt)}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--soft);color:var(--cobalt);padding:3px 10px;border-radius:999px}
+.job.vs .tag.s{background:#fff3c4;color:#6b5200}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.about .slot{aspect-ratio:16/10}
+.about p{color:var(--mute);font-size:17px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-top:28px}
+.stat{border-top:3px solid var(--cobalt);padding-top:12px}
+.stat b{display:block;font:700 clamp(30px,3.4vw,42px) "League Spartan",sans-serif;letter-spacing:-.02em}
+.stat small{color:var(--mute);font-size:14px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+/* gallery */
+.gal{background:var(--soft)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,32%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.strip .slot{scroll-snap-align:start;aspect-ratio:4/5}
+.strip .slot.w{aspect-ratio:auto}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.strip{grid-auto-columns:80%}}
+/* voices */
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.voice{display:grid;gap:14px}
+.voice .slot{aspect-ratio:9/12}
+.voice p{color:var(--mute);font-size:15px}
+@media(max-width:820px){.voices{grid-template-columns:minmax(0,1fr)}.voice{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center}.voice .slot{aspect-ratio:3/4}}
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.post{text-decoration:none;display:grid;gap:12px;align-content:start}
+.post .slot{aspect-ratio:16/10}
+.post small{color:var(--mute);font-size:14px}
+.post:hover h3{color:var(--cobalt)}
+@media(max-width:820px){.news{grid-template-columns:minmax(0,1fr)}}
+/* logos */
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:28px}
+.logos .slot{height:72px;border-radius:12px}
+.logos .slot span{font-size:13px}
+@media(max-width:760px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* cta */
+.cta{background:#abf8fd;color:#16171b}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.cta h2{font-size:clamp(32px,4.4vw,54px)}
+.news-form{display:flex;flex-wrap:wrap;gap:10px;background:#ffffffb3;padding:10px;border-radius:999px}
+.news-form input{flex:1 1 200px;border:0;background:transparent;color:#16171b;font:16px Inter,sans-serif;padding:0 16px;min-height:48px;outline:none}
+.news-form input::placeholder{color:#4d5560}
+.cta .btn.pri{background:#16171b;color:#01f6fe}
+.cta .btn.pri:hover{background:#fff;color:#16171b}
+#nlNote{margin-top:10px;font-size:14px;min-height:1.4em}
+@media(max-width:820px){.cta .wrap{grid-template-columns:minmax(0,1fr)}.news-form{border-radius:20px}}
+/* footer */
+footer{background:#16171b;color:#c4cad0}
+:root[data-theme=dark] footer{background:#0b0c0f}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;font:700 16px "League Spartan",sans-serif;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .logo{color:#fff;margin-bottom:12px}
+.scam{margin-top:36px;border:1px solid #ffffff22;border-radius:14px;padding:14px 18px;font-size:14px}
+.legal{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:24px;font-size:13px;color:#8e959c}
+@media(max-width:820px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<nav>
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#0ac0c6"/><circle cx="29" cy="20" r="7" fill="#01f6fe"/><path d="M11 20h18" stroke="var(--ink)" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#fed136"/></svg><span data-brand>HireNexus</span></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#divisions">Recruitment</a><a href="#migration">Migration</a><a href="#employers">Employers</a><a href="#jobs">Candidates</a><a href="#news">Resources</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn pri" href="#employers">Submit a vacancy</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="hero-media" aria-hidden="true"><svg id="heroArt" preserveAspectRatio="xMidYMid slice"></svg></div>
+  <div class="hero-tag">Hero video slot · looping MP4, 1920×1080</div>
+  <div class="hero-in">
+    <h1>Skilled people, matched and moved to where they're needed</h1>
+    <p class="lead">Recruitment and visa sponsorship under one roof. We find the right workers for Australian employers, at home or overseas, and our registered migration agents handle the paperwork.</p>
+    <div class="ctas">
+      <a class="btn pri" href="#employers">Hire skilled workers</a>
+      <a class="btn ghost" href="#jobs">Find a job</a>
+      <a class="btn ghost" href="#migration">Check my visa options</a>
+    </div>
+    <form class="search" id="search">
+      <label for="kw"><small>Job title or skill</small><input id="kw" placeholder="e.g. welder, nurse, developer"></label>
+      <label for="loc"><small>Location</small><select id="loc"><option>All of Australia</option><option>Sydney, NSW</option><option>Melbourne, VIC</option><option>Brisbane, QLD</option><option>Perth, WA</option><option>Adelaide, SA</option><option>Regional areas</option><option>New Zealand</option></select></label>
+      <button class="btn pri" type="submit">Search jobs</button>
+    </form>
+    <p id="searchNote" hidden></p>
+  </div>
+</header>
+
+<section class="band" id="paths">
+  <div class="wrap">
+    <div class="head"><h2>Three ways we help</h2><p>Whether you're hiring, job hunting or planning a move to Australia, start on the path that fits you.</p></div>
+    <div class="paths" id="pathList"></div>
+  </div>
+</section>
+
+<section class="band quick">
+  <div class="wrap">
+    <div class="head"><h2>Get started in a click</h2><p>The things people ask us for most, one step away.</p></div>
+    <div class="qgrid" id="quick"></div>
+  </div>
+</section>
+
+<section class="band process" id="employers">
+  <div class="wrap">
+    <div class="head"><h2>How hiring with us works</h2><p>Three steps from an open role to a worker on site, including visa sponsorship when you need it.</p></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="divisions">
+  <div class="wrap">
+    <div class="head"><h2>Specialist recruitment divisions</h2><p>Each division is run by recruiters who know the trade, the licences and the pay rates in that industry.</p></div>
+    <div class="divs" id="divs"></div>
+  </div>
+</section>
+
+<section class="band visa" id="migration">
+  <div class="wrap">
+    <div class="head"><h2>Migration services</h2><p>Advice and lodgement by registered migration agents, for employers sponsoring staff and for people moving to Australia.</p></div>
+    <div class="vgrid" id="visas"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap banners">
+    <div class="ban a">
+      <div><h3>Sponsor your skilled staff</h3><p>Keep a great worker or bring one in. We check eligibility, prepare the nomination and manage the visa from start to grant.</p>
+        <div class="ctas"><a class="btn" href="#contact">Sponsor my employee</a><a class="btn ghost" href="#contact">Check eligibility</a></div></div>
+      <div class="slot" data-k="img" data-l="Employer + worker photo · 1:1"></div>
+    </div>
+    <div class="ban b">
+      <div><h3>Planning to move to Australia?</h3><p>Find out which visa fits your skills, age and occupation, then talk it through with an agent.</p>
+        <div class="ctas"><a class="btn" href="#contact">Free visa assessment</a><a class="btn ghost" href="#contact">Book a consultation</a></div></div>
+      <div class="slot" data-k="img" data-l="Arrival / city photo · 1:1"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="jobs">
+  <div class="wrap">
+    <div class="head"><h2>Latest jobs</h2><a class="btn ghost" href="#jobs">View all jobs</a></div>
+    <div class="jobs" id="jobList"></div>
+    <p class="note">Sample listings for layout. These will come from the live job board.</p>
+  </div>
+</section>
+
+<section class="band" id="about" style="padding-top:0">
+  <div class="wrap about">
+    <div class="slot" data-k="vid" data-l="About us video · 16:9"></div>
+    <div>
+      <h2>Your partner in recruitment and skilled migration</h2>
+      <p>We bring recruiters and registered migration agents onto one team, so employers deal with one contact from shortlist to visa grant, and candidates get honest advice about where their skills are wanted.</p>
+      <div class="stats">
+        <div class="stat"><b>20+</b><small>Years in the industry</small></div>
+        <div class="stat"><b>8</b><small>Specialist divisions</small></div>
+        <div class="stat"><b>3</b><small>Office locations</small></div>
+      </div>
+      <p class="note">Figures are placeholders until the client confirms them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band gal">
+  <div class="wrap">
+    <div class="head"><h2>Life on the job</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div></div>
+    <div class="strip" id="strip" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>In their words</h2><p>Short video stories from employers, workers and visa clients.</p></div>
+    <div class="voices" id="voices"></div>
+  </div>
+</section>
+
+<section class="band" id="news" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>News and visa updates</h2><a class="btn ghost" href="#news">All articles</a></div>
+    <div class="news" id="newsList"></div>
+    <div class="logos" id="logos"></div>
+  </div>
+</section>
+
+<section class="band cta" id="contact">
+  <div class="wrap">
+    <div><h2>Ready to fill a role or start your move?</h2><p style="margin-top:14px;font-size:18px;opacity:.92">Call our free employer hotline on 1300 555 555, or leave your email for job alerts and visa news.</p>
+      <div class="ctas" style="margin-top:22px"><a class="btn pri" href="#employers">Submit a vacancy</a><a class="btn ghost" href="#jobs">Submit my resume</a></div></div>
+    <div>
+      <form class="news-form" id="nl"><input id="nlEmail" type="email" placeholder="Your email address" required aria-label="Email address"><button class="btn pri" type="submit">Subscribe</button></form>
+      <p id="nlNote"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34"><circle cx="11" cy="20" r="7" fill="#0ac0c6"/><circle cx="29" cy="20" r="7" fill="#01f6fe"/><path d="M11 20h18" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#fed136"/></svg><span data-brand>HireNexus</span></a>
+        <p style="font-size:15px">Recruitment and migration services for Australian employers and skilled workers.</p>
+        <p style="font-size:15px;margin-top:12px">Inside Australia 1300 555 555<br>Outside Australia +61 2 5550 1234<br>hello@hirenexus.example</p></div>
+      <div><h4>Employers</h4><ul><li><a href="#employers">Submit a vacancy</a></li><li><a href="#divisions">Specialisations</a></li><li><a href="#migration">Sponsor a worker</a></li><li><a href="#employers">Executive search</a></li><li><a href="#employers">Employer FAQs</a></li></ul></div>
+      <div><h4>Candidates</h4><ul><li><a href="#jobs">Search jobs</a></li><li><a href="#jobs">Submit resume</a></li><li><a href="#jobs">Job alerts</a></li><li><a href="#migration">Visa assessment</a></li><li><a href="#jobs">Jobseeker FAQs</a></li></ul></div>
+      <div><h4>Offices</h4><ul><li>Sydney (head office)</li><li>Adelaide</li><li>Perth</li><li style="margin-top:8px">Facebook · LinkedIn · Instagram · YouTube · TikTok</li></ul></div>
+    </div>
+    <div class="scam"><b style="color:#fff">Scam alert.</b> We never ask candidates to pay for a job offer. If someone contacts you claiming to be from <span data-brand>HireNexus</span> and asks for money, call us before you reply.</div>
+    <div class="legal"><span>© 2026 <span data-brand>HireNexus</span>. Migration agent registration number to be added.</span><span>Terms · Privacy · Disclaimer · Sitemap</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const BRAND = "HireNexus"; /* change the name here and it updates everywhere */
+document.querySelectorAll('[data-brand]').forEach(e => e.textContent = BRAND);
+document.title = BRAND + " Homepage";
+
+const ico = {
+  img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>',
+  vid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
+  logo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg>'
+};
+const slot = (k, l, cls = '') => `<div class="slot ${cls}" data-k="${k}" data-l="${l}"></div>`;
+
+const paths = [
+  ["Employers", "Tell us the role and we'll bring you screened local and overseas candidates, with sponsorship handled if needed.", "Hire skilled workers", "#employers"],
+  ["Jobseekers", "Browse current roles across eight industries, register your resume and get alerts when a match comes up.", "Search jobs", "#jobs"],
+  ["Visa applicants", "Get a free assessment of your visa options and a clear plan from a registered migration agent.", "Check my visa options", "#migration"]
+];
+document.getElementById('pathList').innerHTML = paths.map(p => `<article class="path">${slot('img', p[0] + ' photo · 4:3')}<div class="t"><h3>${p[0]}</h3><p>${p[1]}</p><a class="go" href="${p[3]}">${p[2]} →</a></div></article>`).join('');
+
+const q = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const quick = [
+  ["Free employer hotline", "1300 555 555", '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'],
+  ["Submit a vacancy", "Takes about 3 minutes", '<path d="M12 5v14M5 12h14"/>'],
+  ["Visa-sponsored jobs", "Roles open to overseas applicants", '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'],
+  ["Submit your resume", "Join our talent pool", '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>'],
+  ["Free visa assessment", "Know your options first", '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>'],
+  ["Book a consultation", "Paid session with an agent", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>']
+];
+document.getElementById('quick').innerHTML = quick.map(x => `<a class="q" href="#contact"><i>${q(x[2])}</i><b>${x[0]}</b><small>${x[1]}</small></a>`).join('');
+
+const steps = [
+  ["Tell us what you need", "Share the role, location, pay range and the skills or licences that matter. A recruiter from the right division calls you back."],
+  ["Meet qualified candidates", "We search locally and overseas, screen and interview, check references and qualifications, then send a shortlist."],
+  ["Hire, with visa support", "You choose. If your pick needs a visa, our migration agents prepare the sponsorship and nomination and see it through."]
+];
+document.getElementById('steps').innerHTML = steps.map((s, i) => `<div class="step"><div class="dot">${i + 1}</div><h3>${s[0]}</h3><p>${s[1]}</p>${slot(i == 1 ? 'vid' : 'img', 'Step ' + (i + 1) + (i == 1 ? ' video' : ' image') + ' · 16:10')}</div>`).join('');
+
+const divs = [
+  ["Skilled migration", "Overseas talent for roles Australia can't fill locally."],
+  ["Engineering", "Civil, mechanical, electrical and project engineers."],
+  ["Automotive", "Mechanics, panel beaters, spray painters and estimators."],
+  ["Scientific", "Lab technicians, chemists and research staff."],
+  ["Agriculture", "Farm hands, machinery operators and seasonal crews."],
+  ["Trades and blue collar", "Welders, fabricators, roofers and construction trades."],
+  ["Healthcare", "Nurses, GPs, allied health and disability support."],
+  ["Information technology", "Developers, network and cyber security engineers."]
+];
+document.getElementById('divs').innerHTML = divs.map(d => `<a class="div" href="#divisions">${slot('img', d[0] + ' image · 3:2')}<div class="t"><h3>${d[0]}</h3><p>${d[1]}</p></div></a>`).join('');
+
+const visas = [
+  ["482", "Skills in Demand", "Temporary employer sponsorship for skilled roles."],
+  ["186", "Employer Nomination", "Permanent residence through your employer."],
+  ["494", "Regional sponsored", "Employer-sponsored work in regional Australia."],
+  ["DAMA", "Labour agreements", "Custom agreements when standard visas don't fit."],
+  ["189", "Skilled independent", "Permanent visa with no sponsor needed."],
+  ["190", "State nominated", "Permanent visa nominated by a state or territory."],
+  ["491", "Skilled regional", "Provisional visa for living in a regional area."],
+  ["485", "Graduate visa", "Stay and work after study in Australia."],
+  ["Other", "Student, visitor and more", "Plus immigration consulting and appeals."]
+];
+document.getElementById('visas').innerHTML = visas.map(v => `<a class="v" href="#contact"><em>${v[0]}</em><h3>${v[1]}</h3><p>${v[2]}</p></a>`).join('');
+
+const jobs = [
+  ["Metal fabricator / welder", "Trades", "Dandenong, VIC", "$80k–$95k", 1],
+  ["Registered nurse, aged care", "Healthcare", "Toowoomba, QLD", "$85k–$100k", 1],
+  ["Network security engineer", "IT", "Sydney, NSW", "$120k–$145k", 0],
+  ["Light vehicle mechanic", "Automotive", "Bunbury, WA", "$75k–$88k", 1],
+  ["Laboratory technician", "Scientific", "Adelaide, SA", "$70k–$82k", 0],
+  ["Farm machinery operator", "Agriculture", "Griffith, NSW", "$65k–$75k", 1]
+];
+document.getElementById('jobList').innerHTML = jobs.map(j => `<div class="job${j[4] ? ' vs' : ''}"><b>${j[0]}</b><span class="pay">${j[3]}</span><span class="meta">${j[2]}</span><span><span class="tag">${j[1]}</span>${j[4] ? ' <span class="tag s">Visa sponsorship</span>' : ''}</span></div>`).join('');
+
+const gal = ["Workplace photo · 4:5", "Team video · 4:5", "Site photo · 4:5", "Candidate photo · 4:5", "Event video · 4:5", "Office photo · 4:5", "Arrival photo · 4:5", "Training photo · 4:5"];
+document.getElementById('strip').innerHTML = gal.map(g => slot(g.includes('video') ? 'vid' : 'img', g)).join('');
+const strip = document.getElementById('strip');
+const move = d => strip.scrollBy({left: d * strip.clientWidth * .8, behavior: 'smooth'});
+document.getElementById('prev').onclick = () => move(-1);
+document.getElementById('next').onclick = () => move(1);
+strip.addEventListener('keydown', e => { if (e.key == 'ArrowRight') move(1); if (e.key == 'ArrowLeft') move(-1); });
+
+const voices = [["Employer story", "Testimonial video from a client employer. Add their quote here once approved."], ["Worker story", "A placed worker on their first months in the role."], ["Visa client story", "A family's move to Australia, from assessment to grant."]];
+document.getElementById('voices').innerHTML = voices.map(v => `<div class="voice">${slot('vid', v[0] + ' video · 3:4')}<div><h3>${v[0]}</h3><p>${v[1]}</p></div></div>`).join('');
+
+const news = [["Visa fees and income thresholds: what changed on 1 July", "Employers · 5 min read"], ["Which occupations are in demand in regional Australia", "Visa applicants · 4 min read"], ["How to write a resume Australian employers read", "Jobseekers · 6 min read"]];
+document.getElementById('newsList').innerHTML = news.map(n => `<a class="post" href="#news">${slot('img', 'Article image · 16:10')}<small>${n[1]}</small><h3>${n[0]}</h3></a>`).join('');
+document.getElementById('logos').innerHTML = Array.from({length: 6}, (_, i) => slot('logo', 'Partner logo ' + (i + 1))).join('');
+
+document.querySelectorAll('.slot').forEach(s => { s.innerHTML = `<div>${ico[s.dataset.k] || ico.img}<span>${s.dataset.l}</span></div>`; });
+
+document.getElementById('search').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = document.getElementById('searchNote');
+  const kw = document.getElementById('kw').value.trim() || 'all roles';
+  n.textContent = `Searching ${kw} in ${document.getElementById('loc').value} will open the job board once it's connected.`;
+  n.hidden = false;
+});
+document.getElementById('nl').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('nlNote').textContent = 'Thanks. Sign-up will go live when the mailing list is connected.';
+});
+
+/* hero poster art: route arcs from around the world into Australia, shown until the real video is added */
+const svg = document.getElementById('heroArt');
+const draw = () => {
+  const W = svg.clientWidth || 1200, H = svg.clientHeight || 700;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let s = 7, rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const tx = W * .8, ty = H * .62;
+  const origins = [[.05, .2], [.15, .45], [.3, .15], [.45, .3], [.1, .75], [.55, .1], [.65, .25], [.35, .55]];
+  let dots = '';
+  for (let i = 0; i < 260; i++) dots += `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * H).toFixed(0)}" r="${(rnd() * 1.6 + .5).toFixed(1)}" fill="#fff" opacity="${(rnd() * .25 + .05).toFixed(2)}"/>`;
+  const arcs = origins.map(([x, y], i) => {
+    const ox = x * W, oy = y * H, mx = (ox + tx) / 2, my = Math.min(oy, ty) - H * .25;
+    return `<path d="M${ox},${oy} Q${mx},${my} ${tx},${ty}" fill="none" stroke="${i % 3 ? '#01f6fe' : '#fed136'}" stroke-width="2" stroke-dasharray="6 8" opacity=".7"/><circle cx="${ox}" cy="${oy}" r="5" fill="#abf8fd"/>`;
+  }).join('');
+  svg.innerHTML = `<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16171b"/><stop offset="1" stop-color="#0d4a50"/></linearGradient><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#16171b" stop-opacity="0"/><stop offset="1" stop-color="#16171b" stop-opacity=".7"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#hg)"/>${dots}
+  <path d="M${tx - 120},${ty - 40} q40,-50 110,-40 q60,-30 90,20 q40,30 20,90 q-30,50 -90,40 q-50,20 -100,-20 q-50,-30 -30,-90z" fill="#ffffff" opacity=".12"/>
+  ${arcs}<circle cx="${tx}" cy="${ty}" r="14" fill="#fed136"/><circle cx="${tx}" cy="${ty}" r="30" fill="none" stroke="#fed136" stroke-width="2" opacity=".6"/>
+  <rect width="${W}" height="${H}" fill="url(#hs)"/>`;
+};
+const ro = new ResizeObserver(draw); ro.observe(svg);
+}
+</script>
