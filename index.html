@@ -218,6 +218,26 @@ footer .logo{color:#fff;margin-bottom:12px}
 .scam{margin-top:36px;border:1px solid #ffffff22;border-radius:14px;padding:14px 18px;font-size:14px}
 .legal{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:24px;font-size:13px;color:#8e959c}
 @media(max-width:820px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
+/* hover: every clickable item turns blue */
+a,.btn,button{transition:color .2s,background-color .2s,border-color .2s,transform .15s}
+.links a{position:relative;padding-block:6px}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#006fff;transform:scaleX(0);transition:transform .2s}
+.links a:hover,.links a:focus-visible{color:#006fff}
+.links a:hover::after,.links a:focus-visible::after{transform:scaleX(1)}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri:hover,.hero .btn.pri:hover,.cta .btn.pri:hover,.search .btn:hover,.ban.b .btn:not(.ghost):hover{background:#1949b4;color:#fff}
+.btn.ghost:hover,.hero .btn.ghost:hover,.ban .ctas .btn.ghost:hover,.ban.a .ctas .btn.ghost:hover{background:#006fff;border-color:#006fff;color:#fff}
+.ban .btn:not(.ghost):hover{background:#006fff;color:#fff}
+.arrows button:hover{background:#006fff;border-color:#006fff;color:#fff}
+.q:hover b,.v:hover h3,.div:hover h3,.post:hover h3,.path:hover h3{color:#006fff}
+.v:hover{border-color:#006fff}
+.path a.go:hover{color:#1949b4;text-decoration:underline}
+.job{transition:border-color .2s}
+.job:hover{border-color:#006fff}
+.job:hover b{color:#006fff}
+footer a:hover{color:#4da3ff}
+.logo:hover span{color:#006fff}
+footer .logo:hover span{color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
