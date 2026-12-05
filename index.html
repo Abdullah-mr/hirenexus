@@ -1,31 +1,31 @@
 <title>HireNexus Homepage</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE confident business site, colours matched to the reference site with less black
    IDEA a route map: people travel from anywhere to the right job; every section is a stop on that route
    PICTURE hero video slot carrying an illustrated route-arc poster from the world into Australia
-   COLOUR white ground, charcoal #16171b, bright cyan #01f6fe actions, teal #0ac0c6 fields, pale cyan #abf8fd, yellow #fed136 accent
-   TYPE League Spartan display + Inter text
+   COLOUR white ground, navy #152956, action blue #006fff, deep blue #1a408e, light blue #daedff/#eef7ff, yellow #facc15 accent (matched to the reference law firm site)
+   TYPE Inter throughout
    LAYOUT laptop: full-bleed hero with title bottom-left and search card; phone: stacked title, slot, search */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121317);
---ink:light-dark(#16171b,#eef3f5);
+--bg:light-dark(#ffffff,#0b1530);
+--ink:light-dark(#152956,#eef3f5);
 --mute:light-dark(#4d5560,#a7b0b8);
---line:light-dark(#e2e8ee,#2a2d33);
---soft:light-dark(#edf2f6,#1d1f24);
---cobalt:light-dark(#08868b,#01f6fe);
---cobalt-d:#16171b;
---coral:#01f6fe;--yellow:#fed136;--pale:#abf8fd;--dark:#16171b;
---mint:#0ac0c6;
---mint-s:light-dark(#e3fafb,#0f2a2c);
+--line:light-dark(#e2e8ee,#22305a);
+--soft:light-dark(#eef7ff,#13204a);
+--cobalt:light-dark(#006fff,#4da3ff);
+--cobalt-d:#152956;
+--coral:#006fff;--yellow:#facc15;--pale:#daedff;--dark:#152956;
+--mint:#1a408e;
+--mint-s:light-dark(#eef7ff,#12224a);
 --on:#ffffff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
-h1,h2,h3{font-family:"League Spartan",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1,h2,h3{font-family:Inter,sans-serif;line-height:1.1;letter-spacing:-.025em;margin:0}
 h2{font-size:clamp(30px,4vw,46px);font-weight:700}
 h3{font-size:20px;font-weight:700}
 p{margin:0}
@@ -35,9 +35,9 @@ a{color:inherit}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
 .head p{max-width:520px;color:var(--mute);font-size:17px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;white-space:nowrap}
-.btn.pri{background:var(--coral);color:#16171b}
-.btn.pri:hover{background:#16171b;color:#01f6fe}
-.hero .btn.pri:hover,.ban.b .btn:hover{background:#fff;color:#16171b}
+.btn.pri{background:var(--coral);color:#fff}
+.btn.pri:hover{background:#1949b4;color:#fff}
+.hero .btn.pri:hover,.ban.b .btn:hover{background:#fff;color:#152956}
 .btn.ghost{border-color:currentColor;background:transparent;color:inherit}
 .btn.ghost:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
@@ -49,12 +49,12 @@ a{color:inherit}
 .slot.m img,.slot.m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .slot.m img{transition:transform .5s ease}
 a:hover .slot.m img,.path:hover .slot.m img{transform:scale(1.04)}
-.slot.m.v::after{content:"";position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:#16171bcc url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M9 7l8 5-8 5z%27 fill=%27%2301f6fe%27/%3E%3C/svg%3E") center/18px no-repeat}
+.slot.m.v::after{content:"";position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:#152956cc url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M9 7l8 5-8 5z%27 fill=%27%2301f6fe%27/%3E%3C/svg%3E") center/18px no-repeat}
 /* nav */
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
 .nav{display:flex;align-items:center;gap:24px;max-width:1240px;margin-inline:auto}
-.logo{display:flex;align-items:center;gap:10px;font:700 22px "League Spartan",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px Inter,sans-serif;text-decoration:none;letter-spacing:-.02em}
 .logo svg{width:34px;height:34px}
 .links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
 .links a{text-decoration:none;color:var(--mute)}
@@ -65,10 +65,10 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .hero{position:relative;background:var(--cobalt-d);color:var(--on);overflow:hidden}
 .hero-media{position:absolute;inset:0}
 .hero-media svg,.hero-media video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#16171be6 0%,#16171bb3 45%,#16171b59 100%),linear-gradient(0deg,#16171bcc 0%,transparent 45%)}
-@media(max-width:700px){.hero-media::after{background:#16171bb8}.hero-media video{object-position:75% center}}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#152956e6 0%,#152956b3 45%,#15295659 100%),linear-gradient(0deg,#152956cc 0%,transparent 45%)}
+@media(max-width:700px){.hero-media::after{background:#152956b8}.hero-media video{object-position:50% center}}
 .hero-in{position:relative;max-width:1240px;margin-inline:auto;padding-block:clamp(90px,12vw,170px) 48px;display:grid;gap:36px}
-.hero h1{font-size:clamp(40px,6.4vw,80px);font-weight:700;max-width:13ch}
+.hero h1{font-size:clamp(38px,5.6vw,72px);font-weight:800;max-width:15ch;line-height:1.06;letter-spacing:-.03em}
 .hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:560px;opacity:.92}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn.ghost{color:#fff}
@@ -76,8 +76,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .search label{display:flex;flex-direction:column;padding:6px 14px;border-radius:12px;background:var(--soft)}
 .search small{font-size:13px;color:var(--mute);font-weight:600}
 .search input,.search select{border:0;background:transparent;font:16px Inter,sans-serif;color:var(--ink);padding:2px 0;outline:none;width:100%}
-.search .btn{height:100%;border-radius:14px;background:#fed136;color:#16171b}
-.search .btn:hover{background:#16171b;color:#fed136}
+.search .btn{height:100%;border-radius:14px;background:#006fff;color:#fff}
+.search .btn:hover{background:#1949b4;color:#fff}
 #searchNote{font-size:14px;opacity:.9}
 @media(max-width:700px){.search{grid-template-columns:minmax(0,1fr)}}
 /* audience */
@@ -101,16 +101,16 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(max-width:1060px){.qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* process */
-.process{background:linear-gradient(135deg,#0ac0c6,#01e0e8);color:#16171b}
-.process .head p{color:#16171b}
+.process{background:linear-gradient(135deg,#152956,#1a408e 55%,#1949b4);color:#fff}
+.process .head p{color:#bde0ff}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
-.steps::before{content:"";position:absolute;left:8%;right:8%;top:28px;border-top:3px dashed #16171b55}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:28px;border-top:3px dashed #ffffff55}
 .step{position:relative;display:grid;gap:14px;align-content:start}
-.dot{width:58px;height:58px;border-radius:50%;background:#16171b;color:#01f6fe;display:grid;place-items:center;font:700 22px "League Spartan",sans-serif;box-shadow:0 0 0 8px #0ac0c6}
-.step p{color:#16171b}
-.step .slot{aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#ffffff40 0 14px,#ffffff20 14px 28px);border-color:#16171b55;color:#16171b}
-.step .slot span{background:#fff;color:#16171b}
-@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:28px;right:auto;top:30px;bottom:30px;border-top:0;border-left:3px dashed #16171b55}.step{grid-template-columns:58px minmax(0,1fr);column-gap:18px}.step>*:not(.dot){grid-column:2}.step .dot{grid-row:1/span 3}}
+.dot{width:58px;height:58px;border-radius:50%;background:#006fff;color:#fff;display:grid;place-items:center;font:700 22px Inter,sans-serif;box-shadow:0 0 0 8px #ffffff26}
+.step p{color:#daedff}
+.step .slot{aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#ffffff40 0 14px,#ffffff20 14px 28px);border-color:#15295655;color:#152956}
+.step .slot span{background:#fff;color:#152956}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:28px;right:auto;top:30px;bottom:30px;border-top:0;border-left:3px dashed #ffffff55}.step{grid-template-columns:58px minmax(0,1fr);column-gap:18px}.step>*:not(.dot){grid-column:2}.step .dot{grid-row:1/span 3}}
 /* divisions */
 .divs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .div{border-radius:18px;overflow:hidden;border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column}
@@ -125,24 +125,24 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .v{background:var(--bg);border-radius:16px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;text-decoration:none;border:1px solid transparent}
 .v:hover{border-color:var(--mint)}
-.v em{grid-row:1/span 2;font:700 15px "League Spartan",sans-serif;font-style:normal;background:var(--mint);color:#16171b;border-radius:10px;padding:10px 0;width:64px;text-align:center;height:fit-content;white-space:nowrap}
+.v em{grid-row:1/span 2;font:700 15px Inter,sans-serif;font-style:normal;background:var(--mint);color:#fff;border-radius:10px;padding:10px 0;width:64px;text-align:center;height:fit-content;white-space:nowrap}
 .v p{color:var(--mute);font-size:15px}
 @media(max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 /* banners */
 .banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .ban{border-radius:24px;padding:32px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;color:#fff}
-.ban.a{background:#abf8fd;color:#16171b}.ban.b{background:#16171b}
-.ban.a .slot{color:#16171b;border-color:#16171b44}
-.ban.a .ctas .btn.ghost{color:#16171b}
-:root[data-theme=dark] .ban.b{background:#23252b}
+.ban.a{background:#daedff;color:#152956}.ban.b{background:#152956}
+.ban.a .slot{color:#152956;border-color:#15295644}
+.ban.a .ctas .btn.ghost{color:#152956}
+:root[data-theme=dark] .ban.b{background:#1a2f63}
 .ban p{opacity:.92;margin-block:10px 18px}
 .ban h3{font-size:clamp(24px,2.6vw,32px)}
 .ban .slot{aspect-ratio:1;background:repeating-linear-gradient(135deg,#ffffff22 0 14px,#ffffff0c 14px 28px);border-color:#ffffff77;color:#fff}
-.ban .slot span{background:#fff;color:#16171b}
-.ban .btn{background:#fff;color:#16171b}
+.ban .slot span{background:#fff;color:#152956}
+.ban .btn{background:#fff;color:#152956}
 .ban .ctas .btn.ghost{background:transparent;color:#fff}
-.ban.b .btn:not(.ghost){background:#01f6fe}
+.ban.b .btn:not(.ghost){background:#006fff;color:#fff}
 @media(max-width:1000px){.banners{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.ban{grid-template-columns:minmax(0,1fr);padding:24px}.ban .slot{aspect-ratio:16/9}}
 /* jobs */
@@ -161,7 +161,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .about p{color:var(--mute);font-size:17px;margin-top:16px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-top:28px}
 .stat{border-top:3px solid var(--cobalt);padding-top:12px}
-.stat b{display:block;font:700 clamp(30px,3.4vw,42px) "League Spartan",sans-serif;letter-spacing:-.02em}
+.stat b{display:block;font:700 clamp(30px,3.4vw,42px) Inter,sans-serif;letter-spacing:-.02em}
 .stat small{color:var(--mute);font-size:14px}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 /* gallery */
@@ -196,21 +196,21 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(max-width:900px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.trust{grid-template-columns:minmax(0,1fr)}}
 /* cta */
-.cta{background:#abf8fd;color:#16171b}
+.cta{background:#daedff;color:#152956}
 .cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
 .cta h2{font-size:clamp(32px,4.4vw,54px)}
 .news-form{display:flex;flex-wrap:wrap;gap:10px;background:#ffffffb3;padding:10px;border-radius:999px}
-.news-form input{flex:1 1 200px;border:0;background:transparent;color:#16171b;font:16px Inter,sans-serif;padding:0 16px;min-height:48px;outline:none}
+.news-form input{flex:1 1 200px;border:0;background:transparent;color:#152956;font:16px Inter,sans-serif;padding:0 16px;min-height:48px;outline:none}
 .news-form input::placeholder{color:#4d5560}
-.cta .btn.pri{background:#16171b;color:#01f6fe}
-.cta .btn.pri:hover{background:#fff;color:#16171b}
+.cta .btn.pri{background:#006fff;color:#fff}
+.cta .btn.pri:hover{background:#152956;color:#fff}
 #nlNote{margin-top:10px;font-size:14px;min-height:1.4em}
 @media(max-width:820px){.cta .wrap{grid-template-columns:minmax(0,1fr)}.news-form{border-radius:20px}}
 /* footer */
-footer{background:#16171b;color:#c4cad0}
+footer{background:#152956;color:#c4cad0}
 :root[data-theme=dark] footer{background:#0b0c0f}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px}
-footer h4{color:#fff;font:700 16px "League Spartan",sans-serif;margin:0 0 12px}
+footer h4{color:#fff;font:700 16px Inter,sans-serif;margin:0 0 12px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
@@ -223,7 +223,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 
 <nav>
   <div class="nav">
-    <a class="logo" href="#top" aria-label="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#0ac0c6"/><circle cx="29" cy="20" r="7" fill="#01f6fe"/><path d="M11 20h18" stroke="var(--ink)" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#fed136"/></svg><span data-brand>HireNexus</span></a>
+    <a class="logo" href="#top" aria-label="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#1a408e"/><circle cx="29" cy="20" r="7" fill="#006fff"/><path d="M11 20h18" stroke="var(--ink)" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#facc15"/></svg><span data-brand>HireNexus</span></a>
     <div class="links">
       <a href="#about">About</a><a href="#divisions">Recruitment</a><a href="#migration">Migration</a><a href="#employers">Employers</a><a href="#jobs">Candidates</a><a href="#news">Resources</a><a href="#contact">Contact</a>
     </div>
@@ -236,8 +236,8 @@ footer .logo{color:#fff;margin-bottom:12px}
     <!-- Hero background video: replace assets/hero.mp4 and assets/hero-poster.jpg with the client's own files -->
     <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video></div>
   <div class="hero-in">
-    <h1>Skilled people, matched and moved to where they're needed</h1>
-    <p class="lead">Recruitment and visa sponsorship under one roof. We find the right workers for Australian employers, at home or overseas, and our registered migration agents handle the paperwork.</p>
+    <h1>Connecting global talent with the global marketplace</h1>
+    <p class="lead">We connect employers with skilled professionals from around the world, and manage every step from shortlist to visa grant through one trusted team of recruiters and registered migration agents.</p>
     <div class="ctas">
       <a class="btn pri" href="#employers">Hire skilled workers</a>
       <a class="btn ghost" href="#jobs">Find a job</a>
@@ -360,7 +360,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 <footer class="band">
   <div class="wrap">
     <div class="fgrid">
-      <div><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34"><circle cx="11" cy="20" r="7" fill="#0ac0c6"/><circle cx="29" cy="20" r="7" fill="#01f6fe"/><path d="M11 20h18" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#fed136"/></svg><span data-brand>HireNexus</span></a>
+      <div><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34"><circle cx="11" cy="20" r="7" fill="#1a408e"/><circle cx="29" cy="20" r="7" fill="#006fff"/><path d="M11 20h18" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#facc15"/></svg><span data-brand>HireNexus</span></a>
         <p style="font-size:15px">Recruitment and migration services for Australian employers and skilled workers.</p>
         <p style="font-size:15px;margin-top:12px">Inside Australia 1300 555 555<br>Outside Australia +61 2 5550 1234<br>hello@hirenexus.example</p></div>
       <div><h4>Employers</h4><ul><li><a href="#employers">Submit a vacancy</a></li><li><a href="#divisions">Specialisations</a></li><li><a href="#migration">Sponsor a worker</a></li><li><a href="#employers">Executive search</a></li><li><a href="#employers">Employer FAQs</a></li></ul></div>
@@ -496,12 +496,12 @@ const draw = () => {
   for (let i = 0; i < 260; i++) dots += `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * H).toFixed(0)}" r="${(rnd() * 1.6 + .5).toFixed(1)}" fill="#fff" opacity="${(rnd() * .25 + .05).toFixed(2)}"/>`;
   const arcs = origins.map(([x, y], i) => {
     const ox = x * W, oy = y * H, mx = (ox + tx) / 2, my = Math.min(oy, ty) - H * .25;
-    return `<path d="M${ox},${oy} Q${mx},${my} ${tx},${ty}" fill="none" stroke="${i % 3 ? '#01f6fe' : '#fed136'}" stroke-width="2" stroke-dasharray="6 8" opacity=".7"/><circle cx="${ox}" cy="${oy}" r="5" fill="#abf8fd"/>`;
+    return `<path d="M${ox},${oy} Q${mx},${my} ${tx},${ty}" fill="none" stroke="${i % 3 ? '#006fff' : '#facc15'}" stroke-width="2" stroke-dasharray="6 8" opacity=".7"/><circle cx="${ox}" cy="${oy}" r="5" fill="#daedff"/>`;
   }).join('');
-  svg.innerHTML = `<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16171b"/><stop offset="1" stop-color="#0d4a50"/></linearGradient><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#16171b" stop-opacity="0"/><stop offset="1" stop-color="#16171b" stop-opacity=".7"/></linearGradient></defs>
+  svg.innerHTML = `<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#152956"/><stop offset="1" stop-color="#1a408e"/></linearGradient><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#152956" stop-opacity="0"/><stop offset="1" stop-color="#152956" stop-opacity=".7"/></linearGradient></defs>
   <rect width="${W}" height="${H}" fill="url(#hg)"/>${dots}
   <path d="M${tx - 120},${ty - 40} q40,-50 110,-40 q60,-30 90,20 q40,30 20,90 q-30,50 -90,40 q-50,20 -100,-20 q-50,-30 -30,-90z" fill="#ffffff" opacity=".12"/>
-  ${arcs}<circle cx="${tx}" cy="${ty}" r="14" fill="#fed136"/><circle cx="${tx}" cy="${ty}" r="30" fill="none" stroke="#fed136" stroke-width="2" opacity=".6"/>
+  ${arcs}<circle cx="${tx}" cy="${ty}" r="14" fill="#facc15"/><circle cx="${tx}" cy="${ty}" r="30" fill="none" stroke="#facc15" stroke-width="2" opacity=".6"/>
   <rect width="${W}" height="${H}" fill="url(#hs)"/>`;
 };
 const ro = new ResizeObserver(draw); ro.observe(svg);
