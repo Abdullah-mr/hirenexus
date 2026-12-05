@@ -12,3 +12,7 @@ Homepage for HireNexus (working name), a recruitment and Australian skilled-migr
 The homepage hero plays `assets/hero.mp4` (muted, looping) with `assets/hero-poster.jpg` shown while it loads. To use the client's own footage, replace those two files with the same names. Keep the video short (10 to 20 seconds), without audio, and under about 5 MB.
 
 The current clip is "Workers welding heavy metal in a factory" from Mixkit (https://mixkit.co/free-stock-video/workers-welding-heavy-metal-in-a-factory-47755/), used under the free Mixkit Stock Video License (https://mixkit.co/license/#videoFree).
+
+## Photos and video clips
+
+Every photo in `assets/img/` and clip in `assets/video/` comes from free Mixkit stock videos (https://mixkit.co), used under the free Mixkit Stock Video License. Photos are still frames from those clips. Each clip in `assets/video/` has a matching `.jpg` poster with the same name. To replace any of them, drop in a new file with the same name.
