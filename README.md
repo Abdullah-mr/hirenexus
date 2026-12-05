@@ -11,7 +11,7 @@ Homepage for HireNexus (working name), a recruitment and Australian skilled-migr
 
 The homepage hero plays `assets/hero.mp4` (muted, looping) with `assets/hero-poster.jpg` shown while it loads. To use the client's own footage, replace those two files with the same names. Keep the video short (10 to 20 seconds), without audio, and under about 5 MB.
 
-The current clip is "Close up of a handshake between two colleagues" from Mixkit (https://mixkit.co/free-stock-video/close-up-of-a-handshake-between-two-colleagues-46755/), used under the free Mixkit Stock Video License (https://mixkit.co/license/#videoFree).
+The current hero is a 13-second montage of four free Mixkit clips (ids 33956 glass office lobby, 15773 handshake outside an office, 46446 business people walking, 4169 business district), all used under the free Mixkit Stock Video License (https://mixkit.co/license/#videoFree).
 
 ## Photos and video clips
 
