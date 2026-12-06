@@ -16,3 +16,10 @@ The current hero is a 13-second montage of four free Mixkit clips (ids 33956 gla
 ## Photos and video clips
 
 Every photo in `assets/img/` and clip in `assets/video/` comes from free Mixkit stock videos (https://mixkit.co), used under the free Mixkit Stock Video License. Photos are still frames from those clips. Each clip in `assets/video/` has a matching `.jpg` poster with the same name. To replace any of them, drop in a new file with the same name.
+
+## Pages and shared files
+
+- `index.html` (homepage) plus four About pages: `about-capabilities.html`, `about-team.html`, `about-mission.html`, `about-testimonials.html`.
+- Styles are shared in `assets/site.css`, and the menu, brand name and testimonial filter are in `assets/site.js`.
+- The menu, footer and About page content live in `tools/build_pages.py`. After editing it, run `python3 tools/build_pages.py` to regenerate the pages.
+- Team profiles and testimonials are sample content until the client supplies real names, MARN numbers and reviews.

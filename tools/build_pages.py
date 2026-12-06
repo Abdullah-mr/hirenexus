@@ -1,0 +1,239 @@
+"""Builds the shared nav/footer into every page and writes the About pages.
+Run from the repo root:  python3 tools/build_pages.py
+Edit NAV, FOOTER or the page content below, then re-run."""
+import re, pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+HEAD = '''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+'''
+
+LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34"><circle cx="11" cy="20" r="7" fill="#1a408e"/><circle cx="29" cy="20" r="7" fill="#006fff"/><path d="M11 20h18" stroke="{stroke}" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#facc15"/></svg>'
+
+ABOUT = [("about-capabilities.html", "Our capabilities"), ("about-team.html", "Our team"),
+         ("about-mission.html", "Our mission and values"), ("about-testimonials.html", "Client testimonials")]
+
+def nav(h, current=""):
+    sub = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}>{t}</a>' for u, t in ABOUT)
+    act = ' class="on"' if current else ''
+    return f'''<nav id="nav">
+  <div class="nav">
+    <a class="logo" href="{h or 'index.html'}#top" aria-label="Home">{LOGO.format(stroke="var(--ink)")}<span data-brand>HireNexus</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="links" id="navLinks">
+      <div class="dd"><button type="button"{act} aria-expanded="false">About us <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="dd-menu">{sub}</div></div>
+      <a href="{h}#divisions">Recruitment</a><a href="{h}#migration">Migration</a><a href="{h}#employers">Employers</a><a href="{h}#jobs">Candidates</a><a href="{h}#news">Resources</a><a href="{h}#contact">Contact</a>
+      <a class="btn pri m-only" href="{h}#employers">Submit a vacancy</a>
+    </div>
+    <a class="btn pri d-only" href="{h}#employers">Submit a vacancy</a>
+  </div>
+</nav>'''
+
+def footer(h):
+    return f'''<footer class="band">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="{h or 'index.html'}#top">{LOGO.format(stroke="#fff")}<span data-brand>HireNexus</span></a>
+        <p style="font-size:15px">Recruitment and migration services for Australian employers and skilled workers.</p>
+        <p style="font-size:15px;margin-top:12px">Inside Australia 1300 555 555<br>Outside Australia +61 2 5550 1234<br>hello@hirenexus.example</p></div>
+      <div><h4>About us</h4><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for u, t in ABOUT)}</ul></div>
+      <div><h4>Employers</h4><ul><li><a href="{h}#employers">Submit a vacancy</a></li><li><a href="{h}#divisions">Specialisations</a></li><li><a href="{h}#migration">Sponsor a worker</a></li><li><a href="{h}#employers">Executive search</a></li></ul></div>
+      <div><h4>Candidates</h4><ul><li><a href="{h}#jobs">Search jobs</a></li><li><a href="{h}#jobs">Submit resume</a></li><li><a href="{h}#jobs">Job alerts</a></li><li><a href="{h}#migration">Visa assessment</a></li></ul></div>
+    </div>
+    <p class="offices">Offices in Sydney (head office), Adelaide and Perth · Facebook · LinkedIn · Instagram · YouTube · TikTok</p>
+    <div class="scam"><b style="color:#fff">Scam alert.</b> We never ask candidates to pay for a job offer. If someone contacts you claiming to be from <span data-brand>HireNexus</span> and asks for money, call us before you reply.</div>
+    <div class="legal"><span>© 2026 <span data-brand>HireNexus</span>. Registered migration agent number (MARN) to be added.</span><span>Terms · Privacy · Disclaimer · Sitemap</span></div>
+  </div>
+</footer>'''
+
+COMMON_JS = '''<script src="assets/site.js"></script>'''
+
+def page_hero(title, lead, img, crumb):
+    return f'''<header class="phero band">
+  <img class="phero-bg" src="{img}" alt="">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> / <span>About us</span> / <span>{crumb}</span></p>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+  </div>
+</header>'''
+
+def cta():
+    return '''<section class="band cta">
+  <div class="wrap">
+    <div><h2>Talk to our team</h2><p style="margin-top:14px;font-size:18px">Tell us about the role you need to fill or the visa you're considering, and the right specialist will be in touch.</p></div>
+    <div class="ctas"><a class="btn pri" href="index.html#employers">Submit a vacancy</a><a class="btn ghost" href="index.html#contact">Ask about sponsorship</a></div>
+  </div>
+</section>'''
+
+def ico(d):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+CHECK = ico('<path d="M5 12l5 5 9-10"/>')
+
+# ---------- Our capabilities ----------
+steps = [
+  ("Employer consultation", "We start by understanding the role, the skills it needs, your timing and how you prefer to recruit."),
+  ("Sourcing and screening", "Our recruiters search local and overseas talent, then interview and shortlist people who genuinely fit."),
+  ("Interviews and selection", "We organise interviews, check references and help you put together the job offer."),
+  ("Visa and sponsorship", "When the chosen candidate needs a visa, our registered migration agents prepare the sponsorship, nomination and visa application."),
+  ("Starting work", "We keep employer and candidate in step so the new starter arrives prepared and settles in quickly."),
+  ("Ongoing support", "After placement we stay in touch, and give migration guidance as visas progress or renew."),
+]
+why = ["Recruiters who specialise in key Australian industries", "Access to talent networks in Australia and overseas",
+       "Registered migration agents on our own team", "Recruitment, sponsorship and visas handled together",
+       "Clear processes and an agreed replacement guarantee"]
+cap = f'''{page_hero("How we work and what we guarantee", "Recruitment and migration specialists working as one team, so employers can hire skilled people from Australia or overseas with a single point of contact.", "assets/img/step-1.jpg", "Our capabilities")}
+<section class="band">
+  <div class="wrap split">
+    <div><h2>Recruitment and migration, under one roof</h2>
+      <p class="big">We help Australian employers find skilled professionals both locally and internationally. Our specialist recruiters and in-house registered migration agents work side by side, so hiring, employer sponsorship and visa processing feel like one simple process instead of three separate ones.</p></div>
+    <div class="pic"><img src="assets/img/path-employers.jpg" alt="Employer and candidate shaking hands" loading="lazy"></div>
+  </div>
+</section>
+<section class="band soft">
+  <div class="wrap">
+    <div class="head"><h2>How we work</h2><p>Six stages take you from first conversation to a settled new team member.</p></div>
+    <ol class="flow">{"".join(f'<li><span class="n">{i+1}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(steps))}</ol>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap two">
+    <article class="panel"><i class="pi">{ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}</i><h2>Recruitment and visa timelines</h2>
+      <p>How long recruitment takes depends on the occupation, how many candidates are available and where the role is based. Hiring from overseas can add steps such as skills assessments, professional registration and visa processing.</p>
+      <p>At your first consultation we give you an estimated timeline, and we keep you updated at every stage.</p></article>
+    <article class="panel navy"><i class="pi">{ico('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</i><h2>Our replacement guarantee</h2>
+      <p>We stand behind every placement. If an eligible placement doesn't work out within the agreed guarantee period, we will help you find a suitable replacement under the terms of your recruitment agreement.</p>
+      <p>The guarantee period, eligibility and conditions are agreed before we start. Migration fees and government charges are not part of the replacement arrangement.</p></article>
+  </div>
+</section>
+<section class="band soft">
+  <div class="wrap split">
+    <div class="pic"><img src="assets/img/gal-2.jpg" alt="Recruitment team in a planning session" loading="lazy"></div>
+    <div><h2>Why employers choose us</h2><ul class="ticks">{"".join(f'<li>{CHECK}<span>{w}</span></li>' for w in why)}</ul></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap two">
+    <a class="act" href="index.html#employers"><i class="pi">{ico('<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6"/>')}</i><div><h3>Looking to hire?</h3><p>Tell us what roles you need filled.</p><b>Submit your vacancy →</b></div></a>
+    <a class="act" href="index.html#contact"><i class="pi">{ico('<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>')}</i><div><h3>Need migration advice?</h3><p>Talk to us about employer sponsorship and visa options.</p><b>Ask about sponsorship →</b></div></a>
+  </div>
+</section>'''
+
+# ---------- Our team ----------
+groups = [
+ ("Leadership", "assets/img/gal-2.jpg", [
+   ("Managing Director", "Registered migration agent", "Founded the business and leads both the migration practice and company strategy, drawing on many years of experience advising employers on skilled visas."),
+   ("Principal", "Operations, marketing and finance", "Runs the day-to-day business, sets its direction and builds the teams behind every placement."),
+   ("Recruitment Manager", "Engineering and technical", "Leads our recruiters, with long experience placing engineers across mining, construction, manufacturing, infrastructure and energy."),
+ ]),
+ ("Registered migration agents", "assets/img/step-3.jpg", [
+   ("Registered Migration Agent", "Employer-sponsored and skilled visas", "Advises employers and applicants on sponsorship, nominations and independent skilled visas, including complex cases."),
+   ("Registered Migration Agent", "Permanent residence pathways", "Guides clients from temporary visas through to permanent residence, step by step."),
+   ("Registered Migration Agent", "Regional and state nominated visas", "Helps applicants understand regional pathways and state nomination requirements."),
+   ("Registered Migration Agent", "Family and visitor visas", "Supports families joining loved ones and visitors coming to Australia."),
+ ]),
+ ("Recruitment consultants", "assets/img/path-jobseekers.jpg", [
+   ("Recruitment Consultant", "Healthcare", "Places nurses, allied health professionals and medical staff with hospitals and care providers."),
+   ("Recruitment Consultant", "Trades and construction", "Sources qualified tradespeople and site crews for builders and manufacturers."),
+   ("Recruitment Consultant", "International recruitment", "Finds and screens skilled candidates overseas for Australian employers."),
+   ("Recruitment Consultant", "Executive search", "Handles senior and specialist appointments with discretion."),
+ ]),
+]
+def card(r, s, b):
+    ini = "".join(w[0] for w in r.split()[:2]).upper()
+    return f'<article class="person"><div class="av" aria-hidden="true">{ini}</div><div><h3>{r}</h3><p class="role">{s}</p><p>{b}</p></div></article>'
+team = f'''{page_hero("Meet the people behind every placement", "Recruiters and registered migration agents who work together on every role, from the first brief to the visa grant.", "assets/img/gal-2.jpg", "Our team")}
+<section class="band">
+  <div class="wrap">
+    <p class="sample">Sample profiles. Names, photos and migration agent registration numbers (MARN) will be added once the client supplies them.</p>
+    {"".join(f'<div class="tgroup"><div class="tg-head"><img src="{img}" alt="" loading="lazy"><h2>{g}</h2></div><div class="people">{"".join(card(*m) for m in ms)}</div></div>' for g, img, ms in groups)}
+  </div>
+</section>'''
+
+# ---------- Mission & values ----------
+values = [
+  ("Commitment", "We give dependable, personal support through every stage of a recruitment or migration process that can often feel complicated.", '<path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>'),
+  ("Integrity", "We are open and honest in everything we do, and we build lasting relationships of trust with clients and candidates alike.", '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'),
+  ("Professionalism", "We hold our migration advice and recruitment work to the highest standard, and keep up to date with every change to Australian visa rules.", '<circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/>'),
+]
+mission = f'''{page_hero("Our mission and values", "What we're here to do, and the principles behind how we do it.", "assets/img/banner-migrate.jpg", "Our mission and values")}
+<section class="band">
+  <div class="wrap split">
+    <div><p class="kick">Our mission</p><h2>Connecting skilled people with the employers who need them</h2>
+      <p class="big">As skilled migration and recruitment specialists, we offer one joined-up service covering immigration, recruitment and help settling in. Our mission is to bring talented people from around the world together with Australian employers facing serious skills shortages, and to set both up for long-term success under Australia's current migration system.</p></div>
+    <div class="pic"><img src="assets/img/path-visa.jpg" alt="Traveller arriving at an airport" loading="lazy"></div>
+  </div>
+</section>
+<section class="band soft">
+  <div class="wrap">
+    <div class="head"><h2>Our core values</h2><p>Three principles guide every decision we make.</p></div>
+    <div class="vals">{"".join(f'<article><i class="pi">{ico(d)}</i><h3>{t}</h3><p>{x}</p></article>' for t, x, d in values)}</div>
+  </div>
+</section>
+<section class="band vision">
+  <div class="wrap">
+    <p class="kick">Our vision</p>
+    <h2>To be known as one of Australia's leading migration and international recruitment agencies, built on strong ethics, close client relationships and a commitment to helping global talent thrive in Australia's changing workforce.</h2>
+  </div>
+</section>'''
+
+# ---------- Client testimonials ----------
+reviews = [
+  ("visa", "482 visa client", "My agent explained every step of the 482 process clearly and answered every question quickly. What I expected to be stressful turned out to be straightforward."),
+  ("visa", "Permanent residence client", "Organised, responsive and genuinely caring. My application was handled carefully from start to grant, and the support continued afterwards."),
+  ("candidate", "Healthcare professional, Queensland", "The team found me a sponsored role and guided me through the move. Their support made relocating to Australia much easier than I imagined."),
+  ("employer", "Engineering employer, NSW", "One team handled the shortlist, interviews and the worker's sponsorship. It saved us a lot of time and kept everything on track."),
+  ("visa", "Family visa client", "Patient, professional and always available. They made sure our documents were right the first time, which gave us real peace of mind."),
+  ("candidate", "Automotive tradesperson", "They matched our skills to the right employer and worked through tight visa deadlines with us. We can't thank them enough."),
+  ("employer", "Regional agriculture business", "We had struggled to fill seasonal roles for years. The team found reliable workers and handled all the visa paperwork."),
+  ("visa", "Skilled independent visa client", "Clear advice on which visa suited me and honest expectations about timing. I'd recommend them to anyone."),
+]
+labels = {"visa": "Visa clients", "candidate": "Candidates", "employer": "Employers"}
+stars = '<span class="stars" aria-label="5 out of 5">★★★★★</span>'
+tst = f'''{page_hero("What our clients say", "Employers, candidates and visa applicants share their experience of working with our recruiters and migration agents.", "assets/img/path-employers.jpg", "Client testimonials")}
+<section class="band">
+  <div class="wrap">
+    <p class="sample">Sample reviews showing the layout. They will be replaced with the client's real reviews, for example from Google.</p>
+    <div class="filters" role="group" aria-label="Filter reviews"><button type="button" class="on" data-f="all">Show all</button>{"".join(f'<button type="button" data-f="{k}">{v}</button>' for k, v in labels.items())}</div>
+    <div class="reviews">{"".join(f'<figure class="rv" data-t="{t}">{stars}<blockquote>{q}</blockquote><figcaption><span class="tag">{labels[t]}</span>{w}</figcaption></figure>' for t, w, q in reviews)}</div>
+  </div>
+</section>'''
+
+PAGES = [
+  ("about-capabilities.html", "Our capabilities | HireNexus", "How we recruit, sponsor and support skilled workers for Australian employers.", cap),
+  ("about-team.html", "Our team | HireNexus", "Meet our recruitment consultants and registered migration agents.", team),
+  ("about-mission.html", "Our mission and values | HireNexus", "Our mission, core values and vision.", mission),
+  ("about-testimonials.html", "Client testimonials | HireNexus", "What employers, candidates and visa clients say about working with us.", tst),
+]
+
+def main():
+    idx = (ROOT / "index.html").read_text()
+    css = ROOT / "assets" / "site.css"
+    m = re.search(r"<style>\n(.*?)</style>\n", idx, re.S)
+    if m:  # first run: move the homepage styles into the shared stylesheet
+        css.write_text(m.group(1) + (ROOT / "tools" / "extra.css").read_text())
+        idx = idx.replace(m.group(0), "")
+        idx = re.sub(r'^<title>.*?</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect"[^\n]*\n<link href="https://fonts[^\n]*\n',
+                     HEAD.format(title="HireNexus | Recruitment and skilled migration", desc="Recruitment and visa sponsorship for Australian employers and skilled workers."), idx, flags=re.S)
+        idx = idx.replace("</script>\n", "</script>\n" + COMMON_JS + "\n</body>\n</html>\n", 1) if idx.rstrip().endswith("</script>") else idx
+    idx = re.sub(r"<nav( id=\"nav\")?>.*?</nav>", lambda _: nav(""), idx, flags=re.S)
+    idx = re.sub(r"<footer class=\"band\">.*?</footer>", lambda _: footer(""), idx, flags=re.S)
+    (ROOT / "index.html").write_text(idx)
+    for fn, title, desc, body in PAGES:
+        html = HEAD.format(title=title, desc=desc) + nav("index.html", fn) + "\n<main>\n" + body + "\n" + cta() + "\n</main>\n" + footer("index.html") + "\n" + COMMON_JS + "\n</body>\n</html>\n"
+        (ROOT / fn).write_text(html)
+    print("built", ", ".join(p[0] for p in PAGES))
+
+if __name__ == "__main__":
+    main()
