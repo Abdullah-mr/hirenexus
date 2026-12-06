@@ -45,7 +45,7 @@ def footer(h):
   <div class="wrap">
     <div class="fgrid">
       <div><a class="logo" href="{h or 'index.html'}#top">{LOGO.format(stroke="#fff")}<span data-brand>HireNexus</span></a>
-        <p style="font-size:15px">Recruitment and migration services for Australian employers and skilled workers.</p>
+        <p style="font-size:15px">Australian-based recruitment and skilled migration, placing skilled people with employers across Australia and Europe.</p>
         <p style="font-size:15px;margin-top:12px">Inside Australia 1300 555 555<br>Outside Australia +61 2 5550 1234<br>hello@hirenexus.example</p></div>
       <div><h4>About us</h4><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for u, t in ABOUT)}</ul></div>
       <div><h4>Employers</h4><ul><li><a href="{h}#employers">Submit a vacancy</a></li><li><a href="{h}#divisions">Specialisations</a></li><li><a href="{h}#migration">Sponsor a worker</a></li><li><a href="{h}#employers">Executive search</a></li></ul></div>
@@ -84,20 +84,20 @@ CHECK = ico('<path d="M5 12l5 5 9-10"/>')
 # ---------- Our capabilities ----------
 steps = [
   ("Employer consultation", "We start by understanding the role, the skills it needs, your timing and how you prefer to recruit."),
-  ("Sourcing and screening", "Our recruiters search local and overseas talent, then interview and shortlist people who genuinely fit."),
+  ("Sourcing and screening", "Our recruiters search local and international talent, then interview and shortlist people who genuinely fit."),
   ("Interviews and selection", "We organise interviews, check references and help you put together the job offer."),
-  ("Visa and sponsorship", "When the chosen candidate needs a visa, our registered migration agents prepare the sponsorship, nomination and visa application."),
+  ("Visa and relocation", "For Australian roles, our registered migration agents prepare the sponsorship, nomination and visa application. For roles elsewhere, we help the employer and candidate plan the relocation."),
   ("Starting work", "We keep employer and candidate in step so the new starter arrives prepared and settles in quickly."),
   ("Ongoing support", "After placement we stay in touch, and give migration guidance as visas progress or renew."),
 ]
-why = ["Recruiters who specialise in key Australian industries", "Access to talent networks in Australia and overseas",
+why = ["Recruiters who specialise in key industries", "Based in Australia, recruiting for Australia and Europe", "Access to talent networks around the world",
        "Registered migration agents on our own team", "Recruitment, sponsorship and visas handled together",
        "Clear processes and an agreed replacement guarantee"]
-cap = f'''{page_hero("How we work and what we guarantee", "Recruitment and migration specialists working as one team, so employers can hire skilled people from Australia or overseas with a single point of contact.", "assets/img/step-1.jpg", "Our capabilities")}
+cap = f'''{page_hero("How we work and what we guarantee", "Recruitment and migration specialists working as one team, so employers in Australia and Europe can hire skilled people from anywhere with a single point of contact.", "assets/img/step-1.jpg", "Our capabilities")}
 <section class="band">
   <div class="wrap split">
     <div><h2>Recruitment and migration, under one roof</h2>
-      <p class="big">We help Australian employers find skilled professionals both locally and internationally. Our specialist recruiters and in-house registered migration agents work side by side, so hiring, employer sponsorship and visa processing feel like one simple process instead of three separate ones.</p></div>
+      <p class="big">Based in Australia, we help employers across Australia and Europe find skilled professionals locally and internationally. Australia is our home market: there, our specialist recruiters and in-house registered migration agents work side by side, so hiring, employer sponsorship and visa processing feel like one simple process. For European employers, the same recruiters source, screen and shortlist talent from our global network.</p></div>
     <div class="pic"><img src="assets/img/path-employers.jpg" alt="Employer and candidate shaking hands" loading="lazy"></div>
   </div>
 </section>
@@ -110,7 +110,7 @@ cap = f'''{page_hero("How we work and what we guarantee", "Recruitment and migra
 <section class="band">
   <div class="wrap two">
     <article class="panel"><i class="pi">{ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}</i><h2>Recruitment and visa timelines</h2>
-      <p>How long recruitment takes depends on the occupation, how many candidates are available and where the role is based. Hiring from overseas can add steps such as skills assessments, professional registration and visa processing.</p>
+      <p>How long recruitment takes depends on the occupation, how many candidates are available and where the role is based. Hiring from overseas can add steps such as skills assessments, professional registration, work permits and visa processing, which vary by country.</p>
       <p>At your first consultation we give you an estimated timeline, and we keep you updated at every stage.</p></article>
     <article class="panel navy"><i class="pi">{ico('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</i><h2>Our replacement guarantee</h2>
       <p>We stand behind every placement. If an eligible placement doesn't work out within the agreed guarantee period, we will help you find a suitable replacement under the terms of your recruitment agreement.</p>
@@ -146,7 +146,7 @@ groups = [
  ("Recruitment consultants", "assets/img/path-jobseekers.jpg", [
    ("Recruitment Consultant", "Healthcare", "Places nurses, allied health professionals and medical staff with hospitals and care providers."),
    ("Recruitment Consultant", "Trades and construction", "Sources qualified tradespeople and site crews for builders and manufacturers."),
-   ("Recruitment Consultant", "International recruitment", "Finds and screens skilled candidates overseas for Australian employers."),
+   ("Recruitment Consultant", "International recruitment", "Finds and screens skilled candidates worldwide for employers in Australia and Europe."),
    ("Recruitment Consultant", "Executive search", "Handles senior and specialist appointments with discretion."),
  ]),
 ]
@@ -171,7 +171,7 @@ mission = f'''{page_hero("Our mission and values", "What we're here to do, and t
 <section class="band">
   <div class="wrap split">
     <div><p class="kick">Our mission</p><h2>Connecting skilled people with the employers who need them</h2>
-      <p class="big">As skilled migration and recruitment specialists, we offer one joined-up service covering immigration, recruitment and help settling in. Our mission is to bring talented people from around the world together with Australian employers facing serious skills shortages, and to set both up for long-term success under Australia's current migration system.</p></div>
+      <p class="big">As skilled migration and recruitment specialists, we offer one joined-up service covering immigration, recruitment and help settling in. Our mission is to bring talented people from around the world together with employers facing serious skills shortages, first and foremost in Australia and increasingly across Europe, and to set both up for long-term success.</p></div>
     <div class="pic"><img src="assets/img/path-visa.jpg" alt="Traveller arriving at an airport" loading="lazy"></div>
   </div>
 </section>
@@ -184,7 +184,7 @@ mission = f'''{page_hero("Our mission and values", "What we're here to do, and t
 <section class="band vision">
   <div class="wrap">
     <p class="kick">Our vision</p>
-    <h2>To be known as one of Australia's leading migration and international recruitment agencies, built on strong ethics, close client relationships and a commitment to helping global talent thrive in Australia's changing workforce.</h2>
+    <h2>To be known as one of Australia's leading migration and international recruitment agencies, and a trusted global recruitment partner, built on strong ethics, close client relationships and a commitment to helping talent thrive wherever their skills are needed.</h2>
   </div>
 </section>'''
 
@@ -196,6 +196,7 @@ reviews = [
   ("employer", "Engineering employer, NSW", "One team handled the shortlist, interviews and the worker's sponsorship. It saved us a lot of time and kept everything on track."),
   ("visa", "Family visa client", "Patient, professional and always available. They made sure our documents were right the first time, which gave us real peace of mind."),
   ("candidate", "Automotive tradesperson", "They matched our skills to the right employer and worked through tight visa deadlines with us. We can't thank them enough."),
+  ("employer", "Manufacturing employer, Germany", "We needed qualified machinists quickly. The team found experienced candidates and kept us informed at every step."),
   ("employer", "Regional agriculture business", "We had struggled to fill seasonal roles for years. The team found reliable workers and handled all the visa paperwork."),
   ("visa", "Skilled independent visa client", "Clear advice on which visa suited me and honest expectations about timing. I'd recommend them to anyone."),
 ]
@@ -211,7 +212,7 @@ tst = f'''{page_hero("What our clients say", "Employers, candidates and visa app
 </section>'''
 
 PAGES = [
-  ("about-capabilities.html", "Our capabilities | HireNexus", "How we recruit, sponsor and support skilled workers for Australian employers.", cap),
+  ("about-capabilities.html", "Our capabilities | HireNexus", "How we recruit and support skilled workers for employers in Australia and Europe.", cap),
   ("about-team.html", "Our team | HireNexus", "Meet our recruitment consultants and registered migration agents.", team),
   ("about-mission.html", "Our mission and values | HireNexus", "Our mission, core values and vision.", mission),
   ("about-testimonials.html", "Client testimonials | HireNexus", "What employers, candidates and visa clients say about working with us.", tst),
@@ -225,7 +226,7 @@ def main():
         css.write_text(m.group(1) + (ROOT / "tools" / "extra.css").read_text())
         idx = idx.replace(m.group(0), "")
         idx = re.sub(r'^<title>.*?</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect"[^\n]*\n<link href="https://fonts[^\n]*\n',
-                     HEAD.format(title="HireNexus | Recruitment and skilled migration", desc="Recruitment and visa sponsorship for Australian employers and skilled workers."), idx, flags=re.S)
+                     HEAD.format(title="HireNexus | Recruitment and skilled migration", desc="Australian-based recruitment and skilled migration agency placing skilled professionals with employers across Australia and Europe."), idx, flags=re.S)
         idx = idx.replace("</script>\n", "</script>\n" + COMMON_JS + "\n</body>\n</html>\n", 1) if idx.rstrip().endswith("</script>") else idx
     idx = re.sub(r"<nav( id=\"nav\")?>.*?</nav>", lambda _: nav(""), idx, flags=re.S)
     idx = re.sub(r"<footer class=\"band\">.*?</footer>", lambda _: footer(""), idx, flags=re.S)
