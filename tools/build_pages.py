@@ -2,6 +2,7 @@
 Run from the repo root:  python3 tools/build_pages.py
 Edit NAV, FOOTER or the page content below, then re-run."""
 import re, pathlib
+from divisions import DIVS, menu_item, page as div_page
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 HEAD = '''<!doctype html>
@@ -26,14 +27,16 @@ ABOUT = [("about-capabilities.html", "Our capabilities"), ("about-team.html", "O
 
 def nav(h, current=""):
     sub = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}>{t}</a>' for u, t in ABOUT)
-    act = ' class="on"' if current else ''
+    act = ' class="on"' if current.startswith("about") else ''
+    ract = ' class="on"' if current.startswith("recruitment") else ''
+    rsub = "".join(menu_item(d, current) for d in DIVS)
     return f'''<nav id="nav">
   <div class="nav">
     <a class="logo" href="{h or 'index.html'}#top" aria-label="Home">{LOGO.format(stroke="var(--ink)")}<span data-brand>HireNexus</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="links" id="navLinks">
       <div class="dd"><button type="button"{act} aria-expanded="false">About us <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="dd-menu">{sub}</div></div>
-      <a href="{h}#divisions">Recruitment</a><a href="{h}#migration">Migration</a><a href="{h}#employers">Employers</a><a href="{h}#jobs">Candidates</a><a href="{h}#news">Resources</a><a href="{h}#contact">Contact</a>
+      <div class="dd"><button type="button"{ract} aria-expanded="false">Recruitment <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="dd-menu wide">{rsub}</div></div><a href="{h}#migration">Migration</a><a href="{h}#employers">Employers</a><a href="{h}#jobs">Candidates</a><a href="{h}#news">Resources</a><a href="{h}#contact">Contact</a>
       <a class="btn pri m-only" href="{h}#employers">Submit a vacancy</a>
     </div>
     <a class="btn pri d-only" href="{h}#employers">Submit a vacancy</a>
@@ -233,6 +236,10 @@ def main():
     (ROOT / "index.html").write_text(idx)
     for fn, title, desc, body in PAGES:
         html = HEAD.format(title=title, desc=desc) + nav("index.html", fn) + "\n<main>\n" + body + "\n" + cta() + "\n</main>\n" + footer("index.html") + "\n" + COMMON_JS + "\n</body>\n</html>\n"
+        (ROOT / fn).write_text(html)
+    for d in DIVS:
+        fn = f"recruitment-{d['key']}.html"
+        html = HEAD.format(title=f"HireNexus {d['name']} | {d['h1']}", desc=d["sub"]) + nav("index.html", fn) + "\n<main>\n" + div_page(d) + "\n" + cta() + "\n</main>\n" + footer("index.html") + "\n" + COMMON_JS + "\n</body>\n</html>\n"
         (ROOT / fn).write_text(html)
     print("built", ", ".join(p[0] for p in PAGES))
 

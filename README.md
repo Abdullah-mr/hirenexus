@@ -23,3 +23,4 @@ Every photo in `assets/img/` and clip in `assets/video/` comes from free Mixkit 
 - Styles are shared in `assets/site.css`, and the menu, brand name and testimonial filter are in `assets/site.js`.
 - The menu, footer and About page content live in `tools/build_pages.py`. After editing it, run `python3 tools/build_pages.py` to regenerate the pages.
 - Team profiles and testimonials are sample content until the client supplies real names, MARN numbers and reviews.
+- Eight recruitment division pages (`recruitment-*.html`) are generated from `tools/divisions.py`, which holds each division's name, icon colour, roles, text and sample jobs.

@@ -354,3 +354,21 @@ nav{position:sticky}
 .tag.eu{background:#fff3c4;color:#6b5200}
 @media(max-width:1000px){.regions{grid-template-columns:repeat(2,minmax(0,1fr))}.reg.main{grid-column:1/-1}.reg.main img{aspect-ratio:21/9}}
 @media(max-width:600px){.regions{grid-template-columns:minmax(0,1fr)}.reg.main img{aspect-ratio:16/10}}
+
+/* recruitment divisions */
+.hex{width:28px;height:28px;flex:none}
+.dd-menu.wide{min-width:290px}
+.dd-menu a.dicon{display:flex;align-items:center;gap:12px}
+.dname{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-bottom:14px}
+.dname .hex{width:36px;height:36px}
+.chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.chips li{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--dc);border-radius:12px;padding:14px 16px;font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.trio article{border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:10px;align-content:start}
+.trio p{color:var(--mute)}
+.others{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.oth{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;font-weight:600}
+.oth:hover{border-color:#006fff;color:#006fff}
+@media(max-width:900px){.chips,.others{grid-template-columns:repeat(2,minmax(0,1fr))}.trio{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.chips,.others{grid-template-columns:minmax(0,1fr)}}
+.jobs.dj{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
