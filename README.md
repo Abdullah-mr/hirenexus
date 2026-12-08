@@ -26,3 +26,6 @@ Every photo in `assets/img/` and clip in `assets/video/` comes from free Mixkit 
 - The menu, footer and About page content live in `tools/build_pages.py`. After editing it, run `python3 tools/build_pages.py` to regenerate the pages.
 - Team profiles and testimonials are sample content until the client supplies real names, MARN numbers and reviews.
 - Eleven recruitment division pages (`recruitment-*.html`) are generated from `tools/divisions.py`, which holds each division's name, icon colour, roles, text and sample jobs.
+
+## Chat assistant
+`assets/chat.js` adds the "AWR Assistant" chat button to every page. It is free and needs no outside service: it answers common questions and collects an enquiry, which opens in the visitor's email app addressed to `ENQUIRY_EMAIL` (set at the top of the file, along with the phone numbers). Answers live in the `T` object in the same file.

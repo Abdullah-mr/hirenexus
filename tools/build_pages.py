@@ -66,7 +66,8 @@ def footer(h):
   </div>
 </footer>'''
 
-COMMON_JS = '''<script src="assets/site.js"></script>'''
+COMMON_JS = '''<script src="assets/site.js"></script>
+<script src="assets/chat.js" defer></script>'''
 
 def page_hero(title, lead, img, crumb):
     return f'''<header class="phero band">
