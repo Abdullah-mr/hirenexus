@@ -22,7 +22,7 @@ HEAD = '''<!doctype html>
 
 LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34"><circle cx="11" cy="20" r="7" fill="#1a408e"/><circle cx="29" cy="20" r="7" fill="#006fff"/><path d="M11 20h18" stroke="{stroke}" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#facc15"/></svg>'
 
-ABOUT = [("about-capabilities.html", "Our capabilities"), ("about-team.html", "Our team"),
+ABOUT = [("about-us.html", "About us"), ("about-capabilities.html", "Our capabilities"), ("about-team.html", "Our team"),
          ("about-mission.html", "Our mission and values"), ("about-testimonials.html", "Client testimonials")]
 
 def nav(h, current=""):
@@ -214,7 +214,51 @@ tst = f'''{page_hero("What our clients say", "Employers, candidates and visa app
   </div>
 </section>'''
 
+
+# ---------- About us (overview) ----------
+services = [
+  ("Recruitment for employers", "We find qualified local and international candidates for employers across specialist industries, first in Australia and also across Europe.", "assets/img/path-employers.jpg", "recruitment-engineering.html", "See our divisions"),
+  ("Employer migration services", "Our registered migration agents help Australian businesses with sponsorship, skilled visas, labour agreements and pathways to permanent residence.", "assets/img/banner-sponsor.jpg", "recruitment-migration.html", "Sponsor a worker"),
+  ("Migration for individuals and families", "We help people and their families understand their Australian visa options and guide them through each step with registered migration advice.", "assets/img/path-visa.jpg", "index.html#migration", "Check my visa options"),
+]
+more = [("about-capabilities.html", "Our capabilities", "How we work, our timelines and our replacement guarantee.", "assets/img/step-1.jpg"),
+        ("about-team.html", "Our team", "The recruiters and registered migration agents behind every placement.", "assets/img/gal-2.jpg"),
+        ("about-mission.html", "Our mission and values", "What we're here to do and the principles that guide us.", "assets/img/banner-migrate.jpg"),
+        ("about-testimonials.html", "Client testimonials", "What employers, candidates and visa clients say about us.", "assets/img/step-3.jpg")]
+aboutus = f'''{page_hero("About <span data-brand>HireNexus</span>", "An Australian-based recruitment and migration agency connecting employers in Australia and Europe with skilled people from around the world.", "assets/img/path-employers.jpg", "Overview")}
+<section class="band">
+  <div class="wrap split">
+    <div><p class="kick">Who we are</p><h2>Recruitment and migration, from one trusted team</h2>
+      <p class="big"><span data-brand>HireNexus</span> is a recruitment and migration agency based in Australia. We help employers find skilled local and international talent, support businesses with employer-sponsored migration, and help individuals and families with Australian visas. Australia is our home market, and we also recruit for employers across Europe.</p>
+      <div class="ctas" style="margin-top:24px"><a class="btn pri" href="index.html#employers">Hire with us</a><a class="btn ghost" href="index.html#contact">Contact our team</a></div></div>
+    <div class="pic"><img src="assets/img/news-1.jpg" alt="Our team presenting to clients" loading="lazy"></div>
+  </div>
+</section>
+<section class="band soft">
+  <div class="wrap">
+    <div class="head"><h2>How we help</h2><p>Three services, delivered by recruiters and registered migration agents working side by side.</p></div>
+    <div class="svc3">{"".join(f'<article class="svc"><img src="{i}" alt="" loading="lazy"><div><h3>{t}</h3><p>{d}</p><a class="go" href="{u}">{c} →</a></div></article>' for t, d, i, u, c in services)}</div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>What sets us apart</h2><p>One service that brings recruitment, visas and settling in together.</p></div>
+    <div class="trio">
+      <article><h3>What we do</h3><p>We combine international recruitment, visa processing and help settling in into a single service, which saves our clients time, money and stress.</p></article>
+      <article><h3>Who we are</h3><p>A team of recruiters and migration specialists with many years of experience helping employers and skilled people succeed.</p></article>
+      <article><h3>How we work</h3><p>We work closely with every client to make recruitment and visa processing simple, for businesses that need skilled staff and for people who want to build a career in Australia or Europe.</p></article>
+    </div>
+  </div>
+</section>
+<section class="band soft">
+  <div class="wrap">
+    <div class="head"><h2>Learn more about us</h2></div>
+    <div class="more4">{"".join(f'<a class="mcard" href="{u}"><img src="{i}" alt="" loading="lazy"><div><h3>{t}</h3><p>{d}</p></div></a>' for u, t, d, i in more)}</div>
+  </div>
+</section>'''
+
 PAGES = [
+  ("about-us.html", "About us | HireNexus", "HireNexus is an Australian-based recruitment and migration agency recruiting for employers in Australia and Europe.", aboutus),
   ("about-capabilities.html", "Our capabilities | HireNexus", "How we recruit and support skilled workers for employers in Australia and Europe.", cap),
   ("about-team.html", "Our team | HireNexus", "Meet our recruitment consultants and registered migration agents.", team),
   ("about-mission.html", "Our mission and values | HireNexus", "Our mission, core values and vision.", mission),
