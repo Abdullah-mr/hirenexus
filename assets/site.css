@@ -402,3 +402,5 @@ footer .logo:hover .wm b{color:#fff}
 @media(max-width:400px){.wm b{font-size:17px}.wm small{font-size:9.5px}.logo svg{width:36px;height:36px}}
 @media(min-width:1121px) and (max-width:1240px){.links{gap:16px}.nav{gap:16px}}
 .links a,.dd>button,.wm b{white-space:nowrap}
+@media(min-width:481px){.divs .div:first-child{grid-column:span 2}.divs .div:first-child .slot{aspect-ratio:auto;flex:1;min-height:200px}}
+.dd-menu.wide a.dicon{padding-block:10px}

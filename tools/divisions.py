@@ -1,4 +1,4 @@
-"""The eight recruitment divisions: menu entries, icons and page content."""
+"""The eleven recruitment divisions: menu entries, icons and page content."""
 
 # key, short name (shown after the brand), colour, icon path (24x24, white), page title, hero subtitle
 HEX = '<svg class="hex" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1.5l11 6.25v12.5L14 26.5 3 20.25V7.75z" fill="{c}"/><g transform="translate(7 7) scale(.583)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">{d}</g></svg>'
@@ -67,7 +67,7 @@ DIVS = [
  dict(key="healthcare", name="Health", color="#d6409f", icon='<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
   h1="Healthcare professionals for hospitals and care providers", sub="Qualified nurses, doctors, allied health and specialist healthcare staff.",
   img="div-healthcare", img2="rx-healthcare", cta="Find healthcare staff",
-  roles=["Registered nurses", "General practitioners", "Psychologists", "Physiotherapists", "Medical imaging staff", "Aged care workers", "Disability support workers", "Pharmacists"],
+  roles=["Registered nurses", "General practitioners", "Psychologists", "Physiotherapists", "Medical imaging staff", "Midwives", "Occupational therapists", "Pharmacists"],
   what="Healthcare recruitment for hospitals, clinics, aged care and disability providers, with migration support for overseas-trained professionals.",
   who="Recruiters who understand registration requirements, working with migration agents who handle health-sector visas.",
   how="We check registrations and experience carefully, match people to the right setting and support them through to their first day.",
@@ -83,7 +83,36 @@ DIVS = [
   how="We assess technical skills properly, focus on business impact rather than keywords, and help new hires settle in, whether they're local or from overseas.",
   partner="Demand for technology skills keeps outpacing supply. We help businesses reach skilled IT professionals in Australia and around the world, and support those professionals and their families through relocation.",
   globe="We also recruit developers and cloud and security engineers for technology employers in Europe.",
-  jobs=[("Network and cyber security engineer", "Gladstone, QLD", "$92k–$98k", 1), ("Cloud engineer, AWS", "Sydney, NSW", "$130k–$150k", 0), ("Senior backend developer", "Berlin, Germany", "€65k–€80k", 2)]),
+  jobs=[("Network and cyber security engineer", "Gladstone, QLD", "$92k–$98k", 1), ("Cloud engineer, AWS", "Sydney, NSW", "$130k–$150k", 0), ("Senior backend developer", "Berlin, Germany", "€65k–€80k", 2)]), dict(key="mining", name="Mining", color="#8b5a2b", icon='<path d="M3 21l9-9"/><path d="M14.5 3.5c3 .5 5.5 3 6 6-2.5-1.5-5-2-7.5-1.5"/><path d="M14.5 3.5c-.5 2.5 0 5 1.5 7.5-3-.5-5.5-3-6-6"/>',
+  h1="Mining and resources recruitment", sub="Skilled operators, trades and technical staff for mine sites, quarries and processing plants, on FIFO, DIDO and residential rosters.",
+  img="div-mining", img2="rx-mining", cta="Find mining staff",
+  roles=["Haul truck and dozer operators", "Excavator and loader operators", "Heavy diesel fitters", "Shotfirers and drillers", "Mining engineers", "Geologists and surveyors", "Maintenance electricians", "Site supervisors"],
+  what="Recruitment for mines, quarries and resource companies, including sponsored overseas workers for skilled roles that are hard to fill.",
+  who="Recruiters who understand site tickets, safety requirements and rosters, supported by in-house migration agents.",
+  how="We check licences, tickets and site experience carefully, then present candidates who are ready for the roster and the location.",
+  partner="Mining and resources projects across Australia need a steady supply of skilled operators and tradespeople, often in remote locations. We help operators and contractors find qualified people locally and overseas, and help workers find secure roles on site.",
+  globe="We can also source experienced mining trades and operators for resource employers in Europe.",
+  jobs=[("Heavy diesel fitter, FIFO", "Pilbara, WA", "$130k–$150k", 1), ("Dump truck operator", "Bowen Basin, QLD", "$110k–$125k", 0), ("Mine surveyor", "Kalgoorlie, WA", "$120k–$140k", 1)]),
+ dict(key="hospitality", name="Hospitality", color="#0d9488", icon='<path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 8V6M10 6h4"/>',
+  h1="Hospitality staff for hotels, restaurants and venues", sub="Chefs, cooks, front-of-house and hotel staff for restaurants, hotels, resorts, clubs and catering businesses.",
+  img="div-hospitality", img2="rx-hospitality", cta="Find hospitality staff",
+  roles=["Chefs and sous chefs", "Cooks and kitchen hands", "Restaurant and cafe managers", "Baristas and waitstaff", "Hotel front office staff", "Housekeeping supervisors", "Bar and venue staff", "Event and catering staff"],
+  what="Hospitality recruitment for busy kitchens, hotels and venues, including sponsored chefs and cooks from overseas.",
+  who="Recruiters who know commercial kitchens and hotel operations, backed by migration agents who handle hospitality visas.",
+  how="We understand your venue, menu and service style, check skills and references, and find people who fit your team and your busy periods.",
+  partner="Hotels, restaurants and venues across Australia, especially in regional and tourist areas, struggle to find skilled staff. We help them reach experienced chefs and hospitality workers in Australia and overseas, and help those workers find good roles.",
+  globe="We also recruit chefs and hotel staff for hospitality employers in Europe.",
+  jobs=[("Head chef", "Byron Bay, NSW", "$85k–$95k", 1), ("Cook, commercial kitchen", "Darwin, NT", "$70k–$76k", 1), ("Hotel front office supervisor", "Melbourne, VIC", "$65k–$72k", 0)]),
+ dict(key="care", name="Care", color="#c2255c", icon='<path d="M12 20s-6.5-4-8.5-8A4.5 4.5 0 0 1 12 7.5 4.5 4.5 0 0 1 20.5 12c-2 4-8.5 8-8.5 8z"/><path d="M8.5 12.5h7"/>',
+  h1="Personal care and disability support staff", sub="Caring, qualified support workers for disability, aged care and home care providers.",
+  img="div-care", img2="rx-care", cta="Find care workers",
+  roles=["Disability support workers", "Aged care workers", "Personal care assistants", "Home care workers", "Support coordinators", "Community support workers", "Team leaders and house supervisors", "Allied health assistants"],
+  what="Recruitment for disability, aged care and home care providers, including NDIS-registered services, with sponsorship for overseas carers where eligible.",
+  who="Recruiters who understand the screening and qualifications care work requires, working with migration agents who know care sector visas.",
+  how="We check qualifications, screening clearances and references, and look for people with the patience and care the role needs.",
+  partner="Demand for disability and aged care support keeps growing faster than the workforce. We help providers find caring, qualified support workers in Australia and overseas, and help carers build stable careers.",
+  globe="We also recruit care and support workers for providers in Europe.",
+  jobs=[("Disability support worker", "Auburn, NSW", "$65k–$72k", 1), ("Aged care worker", "Toowoomba, QLD", "$62k–$68k", 1), ("Support coordinator, NDIS", "Perth, WA", "$80k–$90k", 0)]),
 ]
 
 def hexicon(d):
@@ -140,7 +169,7 @@ def page(d):
 </section>
 <section class="band soft">
   <div class="wrap">
-    <div class="head"><h2>Our other divisions</h2><p>Specialist recruiters across eight industries.</p></div>
+    <div class="head"><h2>Our other divisions</h2><p>Specialist recruiters across eleven industries.</p></div>
     <div class="others">{others}</div>
   </div>
 </section>'''
