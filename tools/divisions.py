@@ -91,17 +91,17 @@ def hexicon(d):
 
 def menu_item(d, current=""):
     cur = ' aria-current="page"' if current == f'recruitment-{d["key"]}.html' else ''
-    return f'<a href="recruitment-{d["key"]}.html"{cur} class="dicon">{hexicon(d)}<span><span data-brand>HireNexus</span> {d["name"]}</span></a>'
+    return f'<a href="recruitment-{d["key"]}.html"{cur} class="dicon">{hexicon(d)}<span>AWR {d["name"]}</span></a>'
 
 def page(d):
     tags = {0: '', 1: ' <span class="tag s">Visa sponsorship</span>', 2: ' <span class="tag eu">Europe</span>'}
     jobs = "".join(f'<div class="job{" vs" if f == 1 else ""}"><b>{t}</b><span class="pay">{p}</span><span class="meta">{l}</span><span><span class="tag">{d["name"]}</span>{tags[f]}</span></div>' for t, l, p, f in d["jobs"])
-    others = "".join(f'<a class="oth" href="recruitment-{o["key"]}.html">{hexicon(o)}<span><span data-brand>HireNexus</span> {o["name"]}</span></a>' for o in DIVS if o["key"] != d["key"])
+    others = "".join(f'<a class="oth" href="recruitment-{o["key"]}.html">{hexicon(o)}<span>AWR {o["name"]}</span></a>' for o in DIVS if o["key"] != d["key"])
     return f'''<header class="phero band dhero">
   <img class="phero-bg" src="assets/img/{d["img"]}.jpg" alt="">
   <div class="wrap">
-    <p class="crumb"><a href="index.html">Home</a> / <span>Recruitment</span> / <span><span data-brand>HireNexus</span> {d["name"]}</span></p>
-    <p class="dname">{hexicon(d)}<span><span data-brand>HireNexus</span> {d["name"]}</span></p>
+    <p class="crumb"><a href="index.html">Home</a> / <span>Recruitment</span> / <span>AWR {d["name"]}</span></p>
+    <p class="dname">{hexicon(d)}<span>AWR {d["name"]}</span></p>
     <h1>{d["h1"]}</h1>
     <p class="lead">{d["sub"]}</p>
     <div class="ctas" style="margin-top:28px"><a class="btn pri" href="index.html#employers">{d["cta"]}</a><a class="btn ghost" href="#jobs" style="color:#fff">Browse jobs</a></div>
@@ -115,7 +115,7 @@ def page(d):
 </section>
 <section class="band">
   <div class="wrap">
-    <div class="head"><h2>About <span data-brand>HireNexus</span> {d["name"]}</h2><p>A specialist division of <span data-brand>HireNexus</span>, the Australian recruitment and skilled migration agency.</p></div>
+    <div class="head"><h2>About AWR {d["name"]}</h2><p>A specialist division of <span data-brand>Aussie Worldwide Recruitment</span>, the Australian recruitment and skilled migration agency.</p></div>
     <div class="trio">
       <article><h3>What we do</h3><p>{d["what"]}</p></article>
       <article><h3>Who we are</h3><p>{d["who"]}</p></article>

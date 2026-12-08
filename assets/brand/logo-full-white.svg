@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" role="img" aria-label="Aussie Worldwide Recruitment">
+  <g transform="translate(4 4)">
+    <circle cx="32" cy="32" r="30" fill="#152956"/>
+    <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="30" cy="33" r="17"/><ellipse cx="30" cy="33" rx="7.5" ry="17"/><path d="M13.5 28h33M13.5 38h33"/></g>
+    <path d="M11.5 45c9 10 28 10 37.5-3 4-5 6-11 6-17" fill="none" stroke="#152956" stroke-width="9" stroke-linecap="round"/>
+    <path d="M11.5 45c9 10 28 10 37.5-3 4-5 6-11 6-17" fill="none" stroke="#006fff" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M55 9.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#facc15"/>
+  </g>
+  <text x="82" y="35" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" font-size="26" letter-spacing="-0.6" fill="#ffffff">Aussie Worldwide</text>
+  <text x="83" y="58" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" font-size="13.5" letter-spacing="3.4" fill="#4da3ff">RECRUITMENT</text>
+</svg>

@@ -15,12 +15,18 @@ HEAD = '''<!doctype html>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<meta name="theme-color" content="#152956">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 '''
 
-LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34"><circle cx="11" cy="20" r="7" fill="#1a408e"/><circle cx="29" cy="20" r="7" fill="#006fff"/><path d="M11 20h18" stroke="{stroke}" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#facc15"/></svg>'
+MARK = '<svg viewBox="0 0 64 64" aria-hidden="true" width="42" height="42"><circle cx="32" cy="32" r="30" fill="{bg}"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="30" cy="33" r="17"/><ellipse cx="30" cy="33" rx="7.5" ry="17"/><path d="M13.5 28h33M13.5 38h33"/></g><path d="M11.5 45c9 10 28 10 37.5-3 4-5 6-11 6-17" fill="none" stroke="{bg}" stroke-width="9" stroke-linecap="round"/><path d="M11.5 45c9 10 28 10 37.5-3 4-5 6-11 6-17" fill="none" stroke="#006fff" stroke-width="4.5" stroke-linecap="round"/><path d="M55 9.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#facc15"/></svg>'
+def LOGO_HTML(bg):
+    return MARK.format(bg=bg) + '<span class="wm"><b>Aussie Worldwide</b><small>Recruitment</small></span>'
 
 ABOUT = [("about-us.html", "About us"), ("about-capabilities.html", "Our capabilities"), ("about-team.html", "Our team"),
          ("about-mission.html", "Our mission and values"), ("about-testimonials.html", "Client testimonials")]
@@ -32,7 +38,7 @@ def nav(h, current=""):
     rsub = "".join(menu_item(d, current) for d in DIVS)
     return f'''<nav id="nav">
   <div class="nav">
-    <a class="logo" href="{h or 'index.html'}#top" aria-label="Home">{LOGO.format(stroke="var(--ink)")}<span data-brand>HireNexus</span></a>
+    <a class="logo" href="{h or 'index.html'}#top" aria-label="Aussie Worldwide Recruitment home">{LOGO_HTML("#152956")}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="links" id="navLinks">
       <div class="dd"><button type="button"{act} aria-expanded="false">About us <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="dd-menu">{sub}</div></div>
@@ -47,16 +53,16 @@ def footer(h):
     return f'''<footer class="band">
   <div class="wrap">
     <div class="fgrid">
-      <div><a class="logo" href="{h or 'index.html'}#top">{LOGO.format(stroke="#fff")}<span data-brand>HireNexus</span></a>
+      <div><a class="logo" href="{h or 'index.html'}#top">{LOGO_HTML("#1a408e")}</a>
         <p style="font-size:15px">Australian-based recruitment and skilled migration, placing skilled people with employers across Australia and Europe.</p>
-        <p style="font-size:15px;margin-top:12px">Inside Australia 1300 555 555<br>Outside Australia +61 2 5550 1234<br>hello@hirenexus.example</p></div>
+        <p style="font-size:15px;margin-top:12px">Inside Australia 1300 555 555<br>Outside Australia +61 2 5550 1234<br>hello@aussieworldwiderecruitment.com</p></div>
       <div><h4>About us</h4><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for u, t in ABOUT)}</ul></div>
       <div><h4>Employers</h4><ul><li><a href="{h}#employers">Submit a vacancy</a></li><li><a href="{h}#divisions">Specialisations</a></li><li><a href="{h}#migration">Sponsor a worker</a></li><li><a href="{h}#employers">Executive search</a></li></ul></div>
       <div><h4>Candidates</h4><ul><li><a href="{h}#jobs">Search jobs</a></li><li><a href="{h}#jobs">Submit resume</a></li><li><a href="{h}#jobs">Job alerts</a></li><li><a href="{h}#migration">Visa assessment</a></li></ul></div>
     </div>
     <p class="offices">Offices in Sydney (head office), Adelaide and Perth · Facebook · LinkedIn · Instagram · YouTube · TikTok</p>
-    <div class="scam"><b style="color:#fff">Scam alert.</b> We never ask candidates to pay for a job offer. If someone contacts you claiming to be from <span data-brand>HireNexus</span> and asks for money, call us before you reply.</div>
-    <div class="legal"><span>© 2026 <span data-brand>HireNexus</span>. Registered migration agent number (MARN) to be added.</span><span>Terms · Privacy · Disclaimer · Sitemap</span></div>
+    <div class="scam"><b style="color:#fff">Scam alert.</b> We never ask candidates to pay for a job offer. If someone contacts you claiming to be from <span data-brand>Aussie Worldwide Recruitment</span> and asks for money, call us before you reply.</div>
+    <div class="legal"><span>© 2026 <span data-brand>Aussie Worldwide Recruitment</span>. Registered migration agent number (MARN) to be added.</span><span>Terms · Privacy · Disclaimer · Sitemap</span></div>
   </div>
 </footer>'''
 
@@ -225,11 +231,11 @@ more = [("about-capabilities.html", "Our capabilities", "How we work, our timeli
         ("about-team.html", "Our team", "The recruiters and registered migration agents behind every placement.", "assets/img/gal-2.jpg"),
         ("about-mission.html", "Our mission and values", "What we're here to do and the principles that guide us.", "assets/img/banner-migrate.jpg"),
         ("about-testimonials.html", "Client testimonials", "What employers, candidates and visa clients say about us.", "assets/img/step-3.jpg")]
-aboutus = f'''{page_hero("About <span data-brand>HireNexus</span>", "An Australian-based recruitment and migration agency connecting employers in Australia and Europe with skilled people from around the world.", "assets/img/path-employers.jpg", "Overview")}
+aboutus = f'''{page_hero("About <span data-brand>Aussie Worldwide Recruitment</span>", "An Australian-based recruitment and migration agency connecting employers in Australia and Europe with skilled people from around the world.", "assets/img/path-employers.jpg", "Overview")}
 <section class="band">
   <div class="wrap split">
     <div><p class="kick">Who we are</p><h2>Recruitment and migration, from one trusted team</h2>
-      <p class="big"><span data-brand>HireNexus</span> is a recruitment and migration agency based in Australia. We help employers find skilled local and international talent, support businesses with employer-sponsored migration, and help individuals and families with Australian visas. Australia is our home market, and we also recruit for employers across Europe.</p>
+      <p class="big"><span data-brand>Aussie Worldwide Recruitment</span> is a recruitment and migration agency based in Australia. We help employers find skilled local and international talent, support businesses with employer-sponsored migration, and help individuals and families with Australian visas. Australia is our home market, and we also recruit for employers across Europe.</p>
       <div class="ctas" style="margin-top:24px"><a class="btn pri" href="index.html#employers">Hire with us</a><a class="btn ghost" href="index.html#contact">Contact our team</a></div></div>
     <div class="pic"><img src="assets/img/news-1.jpg" alt="Our team presenting to clients" loading="lazy"></div>
   </div>
@@ -258,11 +264,11 @@ aboutus = f'''{page_hero("About <span data-brand>HireNexus</span>", "An Australi
 </section>'''
 
 PAGES = [
-  ("about-us.html", "About us | HireNexus", "HireNexus is an Australian-based recruitment and migration agency recruiting for employers in Australia and Europe.", aboutus),
-  ("about-capabilities.html", "Our capabilities | HireNexus", "How we recruit and support skilled workers for employers in Australia and Europe.", cap),
-  ("about-team.html", "Our team | HireNexus", "Meet our recruitment consultants and registered migration agents.", team),
-  ("about-mission.html", "Our mission and values | HireNexus", "Our mission, core values and vision.", mission),
-  ("about-testimonials.html", "Client testimonials | HireNexus", "What employers, candidates and visa clients say about working with us.", tst),
+  ("about-us.html", "About us | Aussie Worldwide Recruitment", "Aussie Worldwide Recruitment is an Australian-based recruitment and migration agency recruiting for employers in Australia and Europe.", aboutus),
+  ("about-capabilities.html", "Our capabilities | Aussie Worldwide Recruitment", "How we recruit and support skilled workers for employers in Australia and Europe.", cap),
+  ("about-team.html", "Our team | Aussie Worldwide Recruitment", "Meet our recruitment consultants and registered migration agents.", team),
+  ("about-mission.html", "Our mission and values | Aussie Worldwide Recruitment", "Our mission, core values and vision.", mission),
+  ("about-testimonials.html", "Client testimonials | Aussie Worldwide Recruitment", "What employers, candidates and visa clients say about working with us.", tst),
 ]
 
 def main():
@@ -273,7 +279,7 @@ def main():
         css.write_text(m.group(1) + (ROOT / "tools" / "extra.css").read_text())
         idx = idx.replace(m.group(0), "")
         idx = re.sub(r'^<title>.*?</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect"[^\n]*\n<link href="https://fonts[^\n]*\n',
-                     HEAD.format(title="HireNexus | Recruitment and skilled migration", desc="Australian-based recruitment and skilled migration agency placing skilled professionals with employers across Australia and Europe."), idx, flags=re.S)
+                     HEAD.format(title="Aussie Worldwide Recruitment | Recruitment and skilled migration", desc="Australian-based recruitment and skilled migration agency placing skilled professionals with employers across Australia and Europe."), idx, flags=re.S)
         idx = idx.replace("</script>\n", "</script>\n" + COMMON_JS + "\n</body>\n</html>\n", 1) if idx.rstrip().endswith("</script>") else idx
     idx = re.sub(r"<nav( id=\"nav\")?>.*?</nav>", lambda _: nav(""), idx, flags=re.S)
     idx = re.sub(r"<footer class=\"band\">.*?</footer>", lambda _: footer(""), idx, flags=re.S)
@@ -283,7 +289,7 @@ def main():
         (ROOT / fn).write_text(html)
     for d in DIVS:
         fn = f"recruitment-{d['key']}.html"
-        html = HEAD.format(title=f"HireNexus {d['name']} | {d['h1']}", desc=d["sub"]) + nav("index.html", fn) + "\n<main>\n" + div_page(d) + "\n" + cta() + "\n</main>\n" + footer("index.html") + "\n" + COMMON_JS + "\n</body>\n</html>\n"
+        html = HEAD.format(title=f"AWR {d['name']} | {d['h1']}", desc=d["sub"]) + nav("index.html", fn) + "\n<main>\n" + div_page(d) + "\n" + cta() + "\n</main>\n" + footer("index.html") + "\n" + COMMON_JS + "\n</body>\n</html>\n"
         (ROOT / fn).write_text(html)
     print("built", ", ".join(p[0] for p in PAGES))
 

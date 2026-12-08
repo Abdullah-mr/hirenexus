@@ -55,7 +55,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .links a{text-decoration:none;color:var(--mute)}
 .links a:hover{color:var(--ink)}
 .nav .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media(max-width:980px){.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:1120px){.links{display:none}.nav .btn{margin-left:auto}}
 /* hero */
 .hero{position:relative;background:var(--cobalt-d);color:var(--on);overflow:hidden}
 .hero-media{position:absolute;inset:0}
@@ -251,7 +251,7 @@ footer .logo:hover span{color:#fff}
 .menu-btn{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
 .menu-btn span{width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
 .m-only{display:none!important}
-@media(max-width:980px){
+@media(max-width:1120px){
 .menu-btn{display:flex}
 .d-only{display:none!important}
 .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 18px;margin:0;box-shadow:0 20px 30px -20px #0b153055}
@@ -389,3 +389,16 @@ nav{position:sticky}
 .mcard:hover{border-color:#006fff}.mcard:hover h3{color:#006fff}
 @media(max-width:900px){.svc3{grid-template-columns:minmax(0,1fr)}.more4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.more4{grid-template-columns:minmax(0,1fr)}}
+
+/* logo */
+.logo{gap:10px;letter-spacing:0;color:var(--ink)}
+.logo svg{width:42px;height:42px;flex:none}
+.wm{display:grid;line-height:1.05}
+.wm b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.wm small{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#006fff;margin-top:3px}
+footer .wm small{color:#4da3ff}
+.logo:hover .wm b{color:#006fff}
+footer .logo:hover .wm b{color:#fff}
+@media(max-width:400px){.wm b{font-size:17px}.wm small{font-size:9.5px}.logo svg{width:36px;height:36px}}
+@media(min-width:1121px) and (max-width:1240px){.links{gap:16px}.nav{gap:16px}}
+.links a,.dd>button,.wm b{white-space:nowrap}

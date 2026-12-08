@@ -1,5 +1,5 @@
 {
-const BRAND = "HireNexus"; /* change the name here and it updates on every page */
+const BRAND = "Aussie Worldwide Recruitment"; /* change the name here and it updates on every page */
 document.querySelectorAll('[data-brand]').forEach(e => e.textContent = BRAND);
 const nav = document.getElementById('nav');
 const mb = nav && nav.querySelector('.menu-btn');

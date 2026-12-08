@@ -1,6 +1,8 @@
-# HireNexus website
+# Aussie Worldwide Recruitment website
 
-Homepage for HireNexus (working name), a recruitment and Australian skilled-migration agency.
+Domain: aussieworldwiderecruitment.com. Logo files are in `assets/brand/` (full logo, white version for dark backgrounds, globe mark, AWR short mark, favicons).
+
+Homepage for Aussie Worldwide Recruitment (working name), a recruitment and Australian skilled-migration agency.
 
 - `index.html`: the full homepage. Open it in a browser, no build step.
 - The brand name is set once in the `BRAND` constant at the top of the script, so renaming updates the whole page.
