@@ -31,8 +31,8 @@
 
 <header class="hero band" id="top">
   <div class="hero-media" aria-hidden="true"><svg id="heroArt" preserveAspectRatio="xMidYMid slice"></svg>
-    <!-- Hero background video: replace assets/hero.mp4 and assets/hero-poster.jpg with the client's own files -->
-    <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video></div>
+    <!-- Hero background photo: replace assets/img/hero-handshake.jpg with the client's own image (same name) -->
+    <img id="heroImg" src="assets/img/hero-handshake.jpg" alt="" fetchpriority="high" decoding="async"></div>
   <div class="hero-in">
     <h1>Connecting global talent with the global marketplace</h1>
     <p class="lead">Headquartered in Australia and recruiting worldwide, we connect employers across Australia and Europe with skilled professionals, and manage every step from shortlist to start date, including Australian visa sponsorship through our registered migration agents.</p>
@@ -312,7 +312,7 @@ document.getElementById('nl').addEventListener('submit', e => {
   document.getElementById('nlNote').textContent = 'Thanks. Sign-up will go live when the mailing list is connected.';
 });
 
-/* hero poster art: fallback shown only if the hero video fails to load */
+/* hero poster art: fallback shown only if the hero photo fails to load */
 const svg = document.getElementById('heroArt');
 const draw = () => {
   const W = svg.clientWidth || 1200, H = svg.clientHeight || 700;
@@ -333,9 +333,8 @@ const draw = () => {
   <rect width="${W}" height="${H}" fill="url(#hs)"/>`;
 };
 const ro = new ResizeObserver(draw); ro.observe(svg);
-const hv = document.getElementById('heroVid');
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) hv.pause();
-hv.addEventListener('error', () => hv.remove(), true);
+const hi = document.getElementById('heroImg');
+hi.addEventListener('error', () => hi.remove());
 }
 </script>
 <script src="assets/site.js"></script>
