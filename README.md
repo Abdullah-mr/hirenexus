@@ -9,11 +9,9 @@ Homepage for Aussie Worldwide Recruitment (working name), a recruitment and Aust
 - Dashed boxes are placeholder slots for photos and videos, each labelled with what goes there and its aspect ratio.
 - Contact details, job listings and stats are placeholders until the client confirms them.
 
-## Hero image
+## Hero background
 
-The homepage hero shows a still photo, `assets/img/hero-handshake.jpg` (the client asked for no moving video there, so visitors can read the content). To use the client's own photo, replace that file with the same name, ideally at least 1600 px wide.
-
-The current photo is a still frame from the free Mixkit clip "Close up of a handshake between two colleagues" (id 46755), used under the free Mixkit Stock Video License (https://mixkit.co/license/#videoFree).
+The homepage hero has no photo or video (the client asked for a calm background so visitors can read the text). It uses brand-colour artwork drawn by a small script at the bottom of `index.html` (look for "hero background art").
 
 ## Photos and video clips
 
