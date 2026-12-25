@@ -61,8 +61,13 @@ MIG_SUB = [("migration.html", "Overview"), ("migration-employer-sponsored.html",
            ("migration-regional.html", "Regional visas"), ("migration-labour-agreements.html", "Labour agreements"), ("migration-other-visas.html", "Other visas"),
            ("migration-consulting.html", "Immigration consulting"), ("visa-assessment.html", "Free visa assessment")]
 MIG_DISC = '<p class="notice" style="margin-top:28px"><b>General information only.</b> Visa rules, occupation lists, salary thresholds and fees change often. This page is a plain-English overview, not migration advice. Our registered migration agents will check the current rules for your situation before you apply.</p>'
+VLINK = {"482": "482-skills-in-demand", "186": "186-employer-nomination", "494": "494-employer-sponsored-regional", "400": "400-short-stay-specialist", "407": "407-training",
+         "189": "189-skilled-independent", "190": "190-skilled-nominated", "491": "491-skilled-work-regional", "485": "485-temporary-graduate", "191": "191-skilled-regional",
+         "DAMA": "dama", "Family": "family-visas", "500": "500-student", "600": "600-visitor", "417 / 462": "working-holiday", "408": "408-temporary-activity",
+         "858": "858-national-innovation", "Business": "business-visas", "155 / 157": "resident-return"}
 def visa_items(items):
-    return '<div class="visa-list">' + "".join(f'<article class="visa-item"><em>{n}</em><h3>{t}</h3><p>{d}</p>{"<ul>" + "".join(f"<li>{x}</li>" for x in pts) + "</ul>" if pts else ""}</article>' for n, t, d, pts in items) + '</div>'
+    more = lambda n: f'<p><a class="go" href="visa-{VLINK[n]}.html">Read the full guide →</a></p>' if n in VLINK else ""
+    return '<div class="visa-list">' + "".join(f'<article class="visa-item"><em>{n}</em><h3>{t}</h3><p>{d}</p>{"<ul>" + "".join(f"<li>{x}</li>" for x in pts) + "</ul>" if pts else ""}{more(n)}</article>' for n, t, d, pts in items) + '</div>'
 def mig_cta():
     return band(f'''<div class="two">
   <a class="act" href="visa-assessment.html">{pi("check")}<div><h3>Not sure which visa fits?</h3><p>Answer a few questions and a registered migration agent will review your options.</p><b>Get a free visa assessment →</b></div></a>

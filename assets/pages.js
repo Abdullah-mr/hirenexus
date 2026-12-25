@@ -50,9 +50,11 @@ if (jf) {
 }
 
 /* ---------- latest jobs on division pages ---------- */
-document.querySelectorAll(".jlist[data-division]").forEach(el => {
-  A.jobs({ division: el.dataset.division }).then(rows => {
-    el.innerHTML = rows.slice(0, 4).map(jobCard).join("") || '<div class="empty">No current openings in this division. <a href="submit-resume.html" style="color:var(--cobalt)">Send us your resume</a> and we\'ll be in touch when one comes up.</div>';
+/* Any .jlist can filter with data-division, data-q (text such as a city), data-country, data-visa and data-limit. */
+document.querySelectorAll(".jlist").forEach(el => {
+  const d = el.dataset;
+  A.jobs({ division: d.division || "", q: d.q || "", country: d.country || "", visa: !!d.visa }).then(rows => {
+    el.innerHTML = rows.slice(0, +(d.limit || 4)).map(jobCard).join("") || '<div class="empty">No current openings here right now. <a href="submit-resume.html" style="color:var(--cobalt)">Send us your resume</a> and we\'ll be in touch when one comes up.</div>';
   }).catch(() => { el.innerHTML = ""; });
 });
 

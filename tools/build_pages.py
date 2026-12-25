@@ -3,7 +3,9 @@ Run from the repo root:  python3 tools/build_pages.py
 Edit NAV, FOOTER or the page content below, then re-run."""
 import re, pathlib
 from divisions import DIVS, menu_item, page as div_page
-from site_pages import PAGES2, SECTIONS
+from site_pages import PAGES2
+from more_pages import PAGES3, NAV as SECTIONS
+PAGES2 = PAGES2 + PAGES3
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 HEAD = '''<!doctype html>
@@ -63,10 +65,11 @@ def footer(h):
         <p style="font-size:15px">Australian-based recruitment and skilled migration, placing skilled people with employers across Australia and Europe.</p>
         <p style="font-size:15px;margin-top:12px">Inside Australia 1300 555 555<br>Outside Australia +61 2 5550 1234<br>hello@aussieworldwiderecruitment.com</p></div>
       <div><h4>About us</h4><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for u, t in ABOUT)}</ul></div>
-      <div><h4>Employers</h4><ul><li><a href="submit-vacancy.html">Submit a vacancy</a></li><li><a href="employers.html">Recruitment services</a></li><li><a href="migration-employer-sponsored.html">Sponsor a worker</a></li><li><a href="executive-search.html">Executive search</a></li><li><a href="employer-faqs.html">Employer FAQs</a></li></ul></div>
-      <div><h4>Candidates</h4><ul><li><a href="jobs.html">Search jobs</a></li><li><a href="submit-resume.html">Submit resume</a></li><li><a href="job-alerts.html">Job alerts</a></li><li><a href="visa-assessment.html">Free visa assessment</a></li><li><a href="jobseeker-faqs.html">Jobseeker FAQs</a></li></ul></div>
+      <div><h4>Employers</h4><ul><li><a href="submit-vacancy.html">Submit a vacancy</a></li><li><a href="employers.html">Recruitment services</a></li><li><a href="visa-employer-sponsorship.html">Sponsor a worker</a></li><li><a href="hire.html">Hire by job type</a></li><li><a href="employer-hotline.html">Free employer hotline</a></li><li><a href="europe.html">Recruitment in Europe</a></li><li><a href="employer-faqs.html">Employer FAQs</a></li></ul></div>
+      <div><h4>Candidates</h4><ul><li><a href="jobs.html">Search jobs</a></li><li><a href="submit-resume.html">Submit resume</a></li><li><a href="job-alerts.html">Job alerts</a></li><li><a href="jobs-by-city.html">Jobs by city</a></li><li><a href="jobseeker-faqs.html">Jobseeker FAQs</a></li><li><a href="careers.html">Careers at AWR</a></li></ul></div>
+      <div><h4>Migration</h4><ul><li><a href="visas.html">Visa library</a></li><li><a href="visa-assessment.html">Free visa assessment</a></li><li><a href="points-calculator.html">Points calculator</a></li><li><a href="eligibility-checker.html">Eligibility checker</a></li><li><a href="resources.html">Guides</a></li><li><a href="scam-alert.html">Scam alert</a></li></ul></div>
     </div>
-    <p class="offices"><a href="contact.html">Offices in Sydney (head office), Adelaide and Perth</a> · <a href="migration.html">Migration services</a> · <a href="news.html">News and guides</a> · Facebook · LinkedIn · Instagram · YouTube · TikTok</p>
+    <p class="offices"><a href="contact.html">Offices in Sydney (head office), Adelaide and Perth</a> · <a href="migration.html">Migration services</a> · <a href="news.html">News</a> · Facebook · LinkedIn · Instagram · YouTube · TikTok</p>
     <div class="scam"><b style="color:#fff">Scam alert.</b> We never ask candidates to pay for a job offer. If someone contacts you claiming to be from <span data-brand>Aussie Worldwide Recruitment</span> and asks for money, call us before you reply.</div>
     <div class="legal"><span>© 2026 <span data-brand>Aussie Worldwide Recruitment</span>. Registered migration agent number (MARN) to be added.</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="code-of-conduct.html">Code of conduct</a> · <a href="sitemap.html">Sitemap</a> · <a href="admin.html">Staff login</a></span></div>
   </div>
@@ -308,7 +311,11 @@ def main():
         html = HEAD.format(title=f"{title} | Aussie Worldwide Recruitment", desc=desc) + nav("index.html", fn) + "\n<main>\n" + body + tail + "\n</main>\n" + footer("index.html") + "\n" + COMMON_JS + "\n</body>\n</html>\n"
         (ROOT / fn).write_text(html)
     groups = [("Home", [("index.html", "Home")]), ("About us", ABOUT), ("Recruitment", [(f"recruitment-{d['key']}.html", "AWR " + d["name"]) for d in DIVS])]
-    groups += [(k, v) for k, v in SECTIONS.items()] + [("Employers (all)", [(f, t) for f, t, _, s2, _ in PAGES2 if s2 == "Employers"]), ("Contact and legal", [(f, t) for f, t, _, s2, _ in PAGES2 if s2 in ("Contact", "")])]
+    def pick(pred): return [(f, t) for f, t, _, s2, _ in PAGES2 if pred(f, s2)]
+    groups += [("Migration", pick(lambda f, s2: s2 == "Migration" and not f.startswith("visa-"))), ("Visa library", pick(lambda f, s2: f.startswith("visa-"))),
+               ("Employers", pick(lambda f, s2: s2 == "Employers" and not f.startswith("hire-"))), ("Hire by job type", pick(lambda f, s2: f.startswith("hire-"))),
+               ("Candidates", pick(lambda f, s2: s2 == "Candidates")), ("Resources and guides", pick(lambda f, s2: s2 == "Resources")),
+               ("Contact and legal", pick(lambda f, s2: s2 in ("Contact", "")))]
     sm = '<header class="phero band"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / <span>Sitemap</span></p><h1>Sitemap</h1><p class="lead">Every page on this website.</p></div></header><section class="band"><div class="wrap sitemap">'
     sm += "".join(f'<section><h2>{g}</h2><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in items) + '</ul></section>' for g, items in groups) + '</div></section>'
     (ROOT / "sitemap.html").write_text(HEAD.format(title="Sitemap | Aussie Worldwide Recruitment", desc="All pages on the Aussie Worldwide Recruitment website.") + nav("index.html", "sitemap.html") + "\n<main>\n" + sm + "\n</main>\n" + footer("index.html") + "\n" + COMMON_JS + "\n</body>\n</html>\n")
