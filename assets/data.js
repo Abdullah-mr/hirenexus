@@ -1,7 +1,7 @@
 /* Data layer shared by the public site and the admin portal.
    Live mode: when assets/config.js has Supabase details, everything is read from
-   and saved to the Supabase database (tables: jobs, applications, vacancies,
-   enquiries, subscribers, posts; private storage bucket: resumes).
+   and saved to the Supabase database (tables awr_jobs, awr_applications, awr_vacancies,
+   awr_enquiries, awr_subscribers, awr_posts; private storage bucket awr-resumes).
    Demo mode: without those details, sample jobs and news come from assets/seed.js and
    form submissions are kept in this browser only, so the site can be tried safely. */
 (() => {
@@ -32,6 +32,11 @@ function dget(t) {
 function dset(t, rows) { try { localStorage.setItem(KEY(t), JSON.stringify(rows)); } catch (e) {} }
 
 const PUBLIC_TABLES = ["applications", "vacancies", "enquiries", "subscribers"];
+/* Database names carry an "awr_" prefix so the site can share a Supabase project safely. */
+const PREFIX = C.tablePrefix == null ? "awr_" : C.tablePrefix;
+const T = t => PREFIX + t;
+const BUCKET = C.resumeBucket || "awr-resumes";
+const IS_ADMIN = PREFIX + "is_admin";
 
 const AWR = {
   live: LIVE,
@@ -53,11 +58,11 @@ const AWR = {
     if (file) {
       const safe = file.name.replace(/[^\w.\-]+/g, "_").slice(-80);
       const path = new Date().toISOString().slice(0, 10) + "/" + uid() + "-" + safe;
-      const up = await db.storage.from("resumes").upload(path, file, { contentType: file.type || "application/octet-stream", upsert: false });
+      const up = await db.storage.from(BUCKET).upload(path, file, { contentType: file.type || "application/octet-stream", upsert: false });
       if (up.error) throw new Error("The resume could not be uploaded. Please try again, or email it to us.");
       row.resume_path = path; row.resume_name = file.name;
     }
-    const { error } = await db.from(table).insert(row);
+    const { error } = await db.from(T(table)).insert(row);
     if (error) {
       if (table === "subscribers" && error.code === "23505") return { ok: true, duplicate: true };
       throw new Error("Sorry, that didn't go through. Please try again, or contact us by phone or email.");
@@ -71,7 +76,7 @@ const AWR = {
     if (!LIVE) rows = dget("jobs").filter(j => j.status === "published");
     else {
       const db = await sb();
-      const { data, error } = await db.from("jobs").select("*").eq("status", "published").order("created_at", { ascending: false }).limit(500);
+      const { data, error } = await db.from(T("jobs")).select("*").eq("status", "published").order("created_at", { ascending: false }).limit(500);
       if (error) throw error; rows = data;
     }
     const q = (f.q || "").trim().toLowerCase();
@@ -86,19 +91,19 @@ const AWR = {
   async job(id) {
     if (!LIVE) return dget("jobs").find(j => String(j.id) === String(id) && j.status === "published") || null;
     const db = await sb();
-    const { data } = await db.from("jobs").select("*").eq("id", id).eq("status", "published").maybeSingle();
+    const { data } = await db.from(T("jobs")).select("*").eq("id", id).eq("status", "published").maybeSingle();
     return data;
   },
   async posts() {
     if (!LIVE) return dget("posts").filter(p => p.status === "published").sort((a, b) => (b.published_at || "").localeCompare(a.published_at || ""));
     const db = await sb();
-    const { data, error } = await db.from("posts").select("id,slug,title,category,excerpt,image_url,published_at").eq("status", "published").order("published_at", { ascending: false });
+    const { data, error } = await db.from(T("posts")).select("id,slug,title,category,excerpt,image_url,published_at").eq("status", "published").order("published_at", { ascending: false });
     if (error) throw error; return data;
   },
   async post(slug) {
     if (!LIVE) return dget("posts").find(p => p.slug === slug && p.status === "published") || null;
     const db = await sb();
-    const { data } = await db.from("posts").select("*").eq("slug", slug).eq("status", "published").maybeSingle();
+    const { data } = await db.from(T("posts")).select("*").eq("slug", slug).eq("status", "published").maybeSingle();
     return data;
   },
 
@@ -109,7 +114,7 @@ const AWR = {
       const db = await sb();
       const { data, error } = await db.auth.signInWithPassword({ email, password });
       if (error) throw new Error("Email or password is incorrect.");
-      const ok = await db.rpc("is_admin");
+      const ok = await db.rpc(IS_ADMIN);
       if (!ok.data) { await db.auth.signOut(); throw new Error("This account is not set up as an administrator."); }
       return data.user;
     },
@@ -118,7 +123,7 @@ const AWR = {
       const db = await sb();
       const { data } = await db.auth.getUser();
       if (!data.user) return null;
-      const ok = await db.rpc("is_admin");
+      const ok = await db.rpc(IS_ADMIN);
       return ok.data ? data.user : null;
     },
     async signOut() { if (!LIVE) return sessionStorage.removeItem("awr_demo_admin"); const db = await sb(); await db.auth.signOut(); },
@@ -132,7 +137,7 @@ const AWR = {
       if (!LIVE) return dget(table).sort((a, b) => ((b.created_at || b.published_at || "")).localeCompare(a.created_at || a.published_at || ""));
       const db = await sb();
       const order = table === "posts" ? "published_at" : "created_at";
-      const { data, error } = await db.from(table).select("*").order(order, { ascending: false, nullsFirst: true }).limit(1000);
+      const { data, error } = await db.from(T(table)).select("*").order(order, { ascending: false, nullsFirst: true }).limit(1000);
       if (error) throw error; return data;
     },
     async save(table, row) {
@@ -144,19 +149,19 @@ const AWR = {
       }
       const db = await sb();
       const { id, created_at, ...rest } = row;
-      const r = id ? await db.from(table).update(rest).eq("id", id) : await db.from(table).insert(rest);
+      const r = id ? await db.from(T(table)).update(rest).eq("id", id) : await db.from(T(table)).insert(rest);
       if (r.error) throw new Error(r.error.message);
     },
     async remove(table, id) {
       if (!LIVE) { dset(table, dget(table).filter(r => String(r.id) !== String(id))); return; }
       const db = await sb();
-      const { error } = await db.from(table).delete().eq("id", id);
+      const { error } = await db.from(T(table)).delete().eq("id", id);
       if (error) throw new Error(error.message);
     },
     async resumeUrl(path) {
       if (!LIVE || !path) return null;
       const db = await sb();
-      const { data } = await db.storage.from("resumes").createSignedUrl(path, 300);
+      const { data } = await db.storage.from(BUCKET).createSignedUrl(path, 300);
       return data && data.signedUrl;
     },
     resetDemo() { ["jobs", "posts", ...PUBLIC_TABLES].forEach(t => { try { localStorage.removeItem(KEY(t)); } catch (e) {} }); }
