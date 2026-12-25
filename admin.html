@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin portal | Aussie Worldwide Recruitment</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#152956">
+<style>
+:root{color-scheme:light;--navy:#152956;--blue:#006fff;--blue-d:#1949b4;--deep:#1a408e;--pale:#daedff;--soft:#eef7ff;--line:#e2e8ee;--mute:#5b6676;--bg:#f5f8fc;--ok:#0f7b45;--warn:#b54708;--bad:#b42318}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--navy);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer;text-decoration:none;color:var(--navy);white-space:nowrap}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+.btn.bad{color:var(--bad)}.btn.bad:hover{border-color:var(--bad);background:#fdecec}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+input,select,textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #006fff26}
+textarea{min-height:110px;resize:vertical}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--mute)}
+.demo{background:#fff8db;color:#5c4700;border-bottom:1px solid #f3d36b;padding:10px 20px;font-size:14px;text-align:center}
+.demo button{background:none;border:0;color:#5c4700;text-decoration:underline;cursor:pointer;font-weight:600}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#152956,#1a408e)}
+.lbox{background:#fff;border-radius:20px;padding:32px;width:min(420px,100%);display:grid;gap:16px;box-shadow:0 30px 60px -30px #000a}
+.lbox .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.lbox p{color:var(--mute);margin:0}
+.msg{border-radius:10px;padding:10px 12px;font-size:14px}
+.msg:empty{display:none}
+.msg.err{background:#fdecec;color:var(--bad)}.msg.ok{background:#e7f8ee;color:var(--ok)}
+/* app */
+#app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside.side{background:var(--navy);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.side .logo{display:flex;align-items:center;gap:10px;font-weight:800;padding:4px 8px 18px;color:#fff;text-decoration:none}
+.side .logo small{display:block;font-weight:500;font-size:12px;color:#9fb3d6}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#cfdbee;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+.side button:hover{background:#ffffff14;color:#fff}
+.side button.on{background:var(--blue);color:#fff}
+.side button svg{width:18px;height:18px;flex:none}
+.side .count{margin-left:auto;background:#facc15;color:#3d2f00;border-radius:999px;font-size:12px;padding:0 8px;line-height:20px}
+.side .bottom{margin-top:auto;display:grid;gap:4px;border-top:1px solid #ffffff22;padding-top:12px}
+.side .who{font-size:12px;color:#9fb3d6;padding:0 12px;overflow-wrap:anywhere}
+main{padding:24px clamp(16px,3vw,36px) 60px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.top h1{font-size:26px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input,.tools select{width:auto;min-width:160px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-align:left}
+.stat:hover{border-color:var(--blue)}
+.stat b{display:block;font-size:30px;font-weight:800}
+.stat span{color:var(--mute);font-weight:600}
+.stat em{font-style:normal;color:var(--blue);font-size:13px;font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.panel h2{font-size:17px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);background:#fafcfe}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+td .sub{color:var(--mute);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--soft);color:var(--deep);white-space:nowrap}
+.pill.new{background:#fff3c4;color:#6b5200}.pill.published{background:#e7f8ee;color:var(--ok)}.pill.draft{background:#eef0f3;color:#475467}.pill.closed,.pill.archived{background:#fdecec;color:var(--bad)}
+.pill.placed,.pill.done{background:#e7f8ee;color:var(--ok)}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.tablewrap{overflow-x:auto}
+/* drawer */
+#drawer{position:fixed;inset:0;background:#15295666;display:flex;justify-content:flex-end;z-index:20}
+#drawer[hidden]{display:none}
+.dbox{background:#fff;width:min(640px,100%);height:100%;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+.dhead{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dhead h2{font-size:22px}
+.x{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--mute);width:40px;height:40px;border-radius:10px}
+.x:hover{background:var(--soft)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;margin:0}
+dt{color:var(--mute);font-weight:600;font-size:13px}
+dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form .full{grid-column:1/-1}
+.check{display:flex;align-items:center;gap:8px;font-weight:600}
+.check input{width:auto;accent-color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:30;box-shadow:0 10px 30px #0004}
+.toast[hidden]{display:none}
+.help{max-width:760px;display:grid;gap:14px}
+.help .panel{padding:18px 20px}
+.help h2{border:0;padding:0;margin-bottom:6px}
+.help ol,.help ul{margin:6px 0 0;padding-left:20px}
+.menu-t{display:none}
+@media(max-width:900px){
+ #app{grid-template-columns:minmax(0,1fr)}
+ aside.side{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:10px;gap:4px}
+ .side .logo,.side .bottom .who{display:none}
+ .side button{width:auto;flex:none;white-space:nowrap;padding:8px 12px}
+ .side .bottom{margin:0;border:0;padding:0;display:flex}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .hide-m{display:none}
+}
+@media(max-width:560px){.form{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}.tools input,.tools select{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<div id="demoBar" class="demo" hidden><b>Demo mode.</b> The database isn't connected yet, so everything here is saved in this browser only. Sign in with any email and password. <button type="button" id="resetDemo">Reset demo data</button></div>
+
+<section id="login" hidden>
+  <form class="lbox" id="loginForm">
+    <div class="logo"><img src="assets/brand/logo-mark.svg" width="40" height="40" alt="">Aussie Worldwide<br>Admin portal</div>
+    <p>Sign in to manage jobs, applications and enquiries.</p>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="msg" id="loginMsg"></p>
+    <button class="btn pri" type="submit">Sign in</button>
+    <button class="btn" type="button" id="forgot">Forgot password?</button>
+    <a href="index.html" style="text-align:center;font-size:14px">← Back to the website</a>
+  </form>
+  <form class="lbox" id="resetForm" hidden>
+    <div class="logo"><img src="assets/brand/logo-mark.svg" width="40" height="40" alt="">Set a new password</div>
+    <label>New password <small>at least 8 characters</small><input name="pw" type="password" minlength="8" autocomplete="new-password" required></label>
+    <p class="msg" id="resetMsg"></p>
+    <button class="btn pri" type="submit">Save password</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <aside class="side">
+    <a class="logo" href="index.html" target="_blank"><img src="assets/brand/logo-mark.svg" width="34" height="34" alt=""><span>Aussie Worldwide<small>Admin portal</small></span></a>
+    <nav id="sideNav" style="display:contents"></nav>
+    <div class="bottom"><span class="who" id="who"></span><button type="button" data-v="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg>Help</button><button type="button" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sign out</button></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div id="drawer" hidden><div class="dbox" id="dbox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/seed.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/pages.js"></script>
+<script>
+(() => {
+const A = AWR, esc = A.esc, $ = id => document.getElementById(id);
+const DIV = window.AWR_DIVNAMES;
+const ICON = {
+  dash: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  jobs: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  applications: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+  vacancies: '<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/>',
+  enquiries: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/>',
+  subscribers: '<path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/>',
+  posts: '<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>'
+};
+const VIEWS = [["dash", "Dashboard"], ["jobs", "Jobs"], ["applications", "Applications"], ["vacancies", "Vacancies"], ["enquiries", "Enquiries"], ["subscribers", "Job alerts"], ["posts", "News"]];
+const STATUSES = ["new", "contacted", "shortlisted", "placed", "closed"];
+const KIND = { contact: "Contact form", chat: "Chat assistant", visa_assessment: "Visa assessment", executive_search: "Executive search", consultation: "Consultation request" };
+let view = "dash", cache = {};
+
+const toast = t => { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); };
+const pill = s => `<span class="pill ${esc(s)}">${esc(s || "new")}</span>`;
+const when = d => d ? new Date(d).toLocaleString("en-AU", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+
+async function load(t, force) { if (force || !cache[t]) cache[t] = await A.admin.list(t); return cache[t]; }
+async function reloadAll() { await Promise.all(["jobs", "applications", "vacancies", "enquiries", "subscribers", "posts"].map(t => load(t, true).catch(() => cache[t] = []))); }
+
+function sideNav() {
+  const newCount = t => (cache[t] || []).filter(r => (r.status || "new") === "new").length;
+  $("sideNav").innerHTML = VIEWS.map(([k, t]) => { const n = ["applications", "vacancies", "enquiries"].includes(k) ? newCount(k) : 0;
+    return `<button type="button" data-v="${k}" class="${view === k ? "on" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${t}${n ? `<span class="count">${n}</span>` : ""}</button>`; }).join("");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { view = b.dataset.v; render(); } });
+
+function csv(name, rows, cols) {
+  const q = v => { v = Array.isArray(v) ? v.join("; ") : (v && typeof v === "object") ? JSON.stringify(v) : (v == null ? "" : String(v)); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const text = [cols.join(","), ...rows.map(r => cols.map(c => q(r[c])).join(","))].join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = name + "-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+}
+
+/* ---------- views ---------- */
+async function render() {
+  sideNav();
+  const m = $("main");
+  try {
+    if (view === "dash") return dash(m);
+    if (view === "help") return help(m);
+    if (view === "jobs" || view === "posts") return content(m, view);
+    return inbox(m, view);
+  } catch (e) { m.innerHTML = `<div class="panel"><div class="empty">Couldn't load this section: ${esc(e.message)}</div></div>`; }
+}
+
+function dash(m) {
+  const c = t => (cache[t] || []);
+  const nw = t => c(t).filter(r => (r.status || "new") === "new").length;
+  const recent = (t, title, f) => `<div class="panel"><h2>${title}</h2>${c(t).slice(0, 5).map(r => `<div style="padding:12px 18px;border-bottom:1px solid var(--line);cursor:pointer" data-open="${t}:${esc(r.id)}">${f(r)}</div>`).join("") || '<div class="empty">Nothing yet</div>'}</div>`;
+  m.innerHTML = `<div class="top"><h1>Dashboard</h1><button class="btn" id="refresh">Refresh</button></div>
+  <div class="stats">
+   <button class="stat" data-v="applications"><span>Applications</span><b>${c("applications").length}</b><em>${nw("applications")} new</em></button>
+   <button class="stat" data-v="vacancies"><span>Vacancies</span><b>${c("vacancies").length}</b><em>${nw("vacancies")} new</em></button>
+   <button class="stat" data-v="enquiries"><span>Enquiries</span><b>${c("enquiries").length}</b><em>${nw("enquiries")} new</em></button>
+   <button class="stat" data-v="jobs"><span>Live jobs</span><b>${c("jobs").filter(j => j.status === "published").length}</b><em>${c("jobs").length} in total</em></button>
+   <button class="stat" data-v="subscribers"><span>Job alert subscribers</span><b>${c("subscribers").length}</b><em>&nbsp;</em></button>
+  </div>
+  <div class="grid2">
+   ${recent("applications", "Latest applications", r => `<b>${esc(r.name)}</b> ${pill(r.status)}<div class="sub" style="color:var(--mute);font-size:13px">${esc(r.job_title || "General resume")} · ${when(r.created_at)}</div>`)}
+   ${recent("enquiries", "Latest enquiries", r => `<b>${esc(r.name)}</b> ${pill(r.status)}<div style="color:var(--mute);font-size:13px">${esc(KIND[r.kind] || r.kind)} · ${when(r.created_at)}</div>`)}
+   ${recent("vacancies", "Latest vacancies", r => `<b>${esc(r.role)}</b> at ${esc(r.company)} ${pill(r.status)}<div style="color:var(--mute);font-size:13px">${esc(r.location || "")} · ${when(r.created_at)}</div>`)}
+  </div>`;
+  $("refresh").onclick = async () => { await reloadAll(); render(); toast("Updated"); };
+}
+
+const INBOX = {
+  applications: { title: "Applications", cols: ["name", "email", "phone", "job_title", "division", "location", "visa_status", "message", "resume_name", "status", "admin_notes", "created_at"],
+    row: r => `<td><b>${esc(r.name)}</b><div class="sub">${esc(r.email)}</div></td><td>${esc(r.job_title || "General resume")}<div class="sub">${esc(DIV[r.division] || r.division || "")}</div></td><td class="hide-m">${esc(r.visa_status || "")}</td><td class="hide-m">${when(r.created_at)}</td><td>${pill(r.status)}</td>`,
+    head: "<th>Candidate</th><th>Job</th><th class='hide-m'>Work rights</th><th class='hide-m'>Received</th><th>Status</th>" },
+  vacancies: { title: "Vacancies from employers", cols: ["company", "contact_name", "email", "phone", "role", "division", "location", "positions", "work_type", "salary", "sponsorship", "details", "status", "admin_notes", "created_at"],
+    row: r => `<td><b>${esc(r.role)}</b><div class="sub">${esc(r.company)}</div></td><td>${esc(r.contact_name)}<div class="sub">${esc(r.phone || r.email)}</div></td><td class="hide-m">${esc(r.location || "")}</td><td class="hide-m">${when(r.created_at)}</td><td>${pill(r.status)}</td>`,
+    head: "<th>Role</th><th>Contact</th><th class='hide-m'>Location</th><th class='hide-m'>Received</th><th>Status</th>" },
+  enquiries: { title: "Enquiries", cols: ["kind", "name", "email", "phone", "company", "subject", "message", "data", "status", "admin_notes", "created_at"],
+    row: r => `<td><b>${esc(r.name)}</b><div class="sub">${esc(r.email)}</div></td><td>${esc(KIND[r.kind] || r.kind)}<div class="sub">${esc((r.subject || r.message || "").slice(0, 70))}</div></td><td class="hide-m">${when(r.created_at)}</td><td>${pill(r.status)}</td>`,
+    head: "<th>From</th><th>Type</th><th class='hide-m'>Received</th><th>Status</th>" },
+  subscribers: { title: "Job alert subscribers", cols: ["name", "email", "divisions", "locations", "created_at"],
+    row: r => `<td><b>${esc(r.email)}</b><div class="sub">${esc(r.name || "")}</div></td><td>${esc((r.divisions || []).map(d => DIV[d] || d).join(", ") || "All")}</td><td class="hide-m">${esc((r.locations || []).join(", ") || "Any")}</td><td class="hide-m">${when(r.created_at)}</td>`,
+    head: "<th>Email</th><th>Industries</th><th class='hide-m'>Locations</th><th class='hide-m'>Joined</th>" }
+};
+
+async function inbox(m, t) {
+  const cfg = INBOX[t], rows = await load(t);
+  const hasStatus = t !== "subscribers";
+  m.innerHTML = `<div class="top"><h1>${cfg.title}</h1><div class="tools"><input id="q" placeholder="Search" type="search">${hasStatus ? `<select id="st"><option value="">All statuses</option>${STATUSES.map(s => `<option>${s}</option>`).join("")}</select>` : ""}${t === "enquiries" ? `<select id="kd"><option value="">All types</option>${Object.entries(KIND).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>` : ""}<button class="btn" id="exp">Export CSV</button></div></div>
+  <div class="panel tablewrap"><table><thead><tr>${cfg.head}</tr></thead><tbody id="tb"></tbody></table></div>`;
+  const draw = () => {
+    const q = $("q").value.toLowerCase(), st = $("st") ? $("st").value : "", kd = $("kd") ? $("kd").value : "";
+    const list = rows.filter(r => (!q || JSON.stringify(r).toLowerCase().includes(q)) && (!st || (r.status || "new") === st) && (!kd || r.kind === kd));
+    $("tb").innerHTML = list.map(r => `<tr data-open="${t}:${esc(r.id)}">${cfg.row(r)}</tr>`).join("") || `<tr><td colspan="6"><div class="empty">Nothing here yet.</div></td></tr>`;
+    return list;
+  };
+  ["q", "st", "kd"].forEach(id => $(id) && $(id).addEventListener("input", draw));
+  $("exp").onclick = () => csv(t, draw(), cfg.cols);
+  draw();
+}
+
+document.addEventListener("click", e => { const r = e.target.closest("[data-open]"); if (!r) return; const [t, id] = r.dataset.open.split(":"); openItem(t, id); });
+
+function drawer(html) { $("dbox").innerHTML = html; $("drawer").hidden = false; const x = $("dbox").querySelector(".x"); x && x.focus(); }
+function closeDrawer() { $("drawer").hidden = true; }
+$("drawer").addEventListener("click", e => { if (e.target.id === "drawer" || e.target.closest(".x")) closeDrawer(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("drawer").hidden) closeDrawer(); });
+
+const LABELS = { name: "Name", email: "Email", phone: "Phone", job_title: "Job", division: "Industry", location: "Location", visa_status: "Work rights", message: "Message", company: "Company", contact_name: "Contact", role: "Role", positions: "Positions", work_type: "Employment type", salary: "Salary", sponsorship: "Open to sponsorship", details: "Details", subject: "Subject", kind: "Type", divisions: "Industries", locations: "Locations", source_page: "Sent from page", created_at: "Received" };
+async function openItem(t, id) {
+  if (t === "jobs" || t === "posts") return editContent(t, id);
+  const r = (await load(t)).find(x => String(x.id) === String(id)); if (!r) return;
+  const fmt = (k, v) => k === "division" ? (DIV[v] || v) : k === "kind" ? (KIND[v] || v) : k === "created_at" ? when(v) : Array.isArray(v) ? v.map(d => DIV[d] || d).join(", ") : v;
+  let rows = Object.keys(LABELS).filter(k => r[k] != null && r[k] !== "" && !(Array.isArray(r[k]) && !r[k].length)).map(k => `<dt>${LABELS[k]}</dt><dd>${k === "email" ? `<a href="mailto:${esc(r[k])}">${esc(r[k])}</a>` : k === "phone" ? `<a href="tel:${esc(r[k])}">${esc(r[k])}</a>` : esc(fmt(k, r[k]))}</dd>`).join("");
+  if (r.data) rows += Object.entries(r.data).map(([k, v]) => `<dt>${esc(k.replace(/_/g, " "))}</dt><dd>${esc(Array.isArray(v) ? v.join(", ") : v)}</dd>`).join("");
+  const title = t === "vacancies" ? `${r.role} · ${r.company}` : r.name || r.email;
+  drawer(`<div class="dhead"><h2>${esc(title)}</h2><button class="x" aria-label="Close">×</button></div>
+  ${r.resume_name ? `<div><button class="btn pri" id="cv">Download resume (${esc(r.resume_name)})</button></div>` : ""}
+  <dl>${rows}</dl>
+  ${t !== "subscribers" ? `<label>Status<select id="dst">${STATUSES.map(s => `<option${(r.status || "new") === s ? " selected" : ""}>${s}</option>`).join("")}</select></label>
+  <label>Internal notes <small>only visible to staff</small><textarea id="dnotes">${esc(r.admin_notes || "")}</textarea></label>` : ""}
+  <div class="actions"><button class="btn bad" id="ddel">Delete</button><span style="display:flex;gap:8px"><a class="btn" href="mailto:${esc(r.email)}">Reply by email</a>${t !== "subscribers" ? '<button class="btn pri" id="dsave">Save</button>' : ""}</span></div>`);
+  if ($("cv")) $("cv").onclick = async () => { const u = await A.admin.resumeUrl(r.resume_path); if (u) window.open(u, "_blank"); else toast(A.live ? "Resume not found" : "Demo mode: resumes are only stored once the database is connected"); };
+  if ($("dsave")) $("dsave").onclick = async () => { try { await A.admin.save(t, { id: r.id, status: $("dst").value, admin_notes: $("dnotes").value }); await load(t, true); closeDrawer(); render(); toast("Saved"); } catch (e) { toast(e.message); } };
+  $("ddel").onclick = async () => { if (!confirm("Delete this permanently?")) return; try { await A.admin.remove(t, r.id); await load(t, true); closeDrawer(); render(); toast("Deleted"); } catch (e) { toast(e.message); } };
+}
+
+/* ---------- jobs and news ---------- */
+async function content(m, t) {
+  const rows = await load(t), apps = await load("applications");
+  const isJobs = t === "jobs";
+  m.innerHTML = `<div class="top"><h1>${isJobs ? "Jobs" : "News and guides"}</h1><div class="tools"><input id="q" type="search" placeholder="Search"><select id="st"><option value="">All</option><option value="published">Published</option><option value="draft">Draft</option>${isJobs ? '<option value="closed">Closed</option>' : ""}</select><button class="btn pri" id="add">${isJobs ? "Add a job" : "Write an article"}</button></div></div>
+  <div class="panel tablewrap"><table><thead><tr>${isJobs ? "<th>Job</th><th class='hide-m'>Industry</th><th>Applications</th><th class='hide-m'>Listed</th><th>Status</th>" : "<th>Title</th><th class='hide-m'>Category</th><th class='hide-m'>Date</th><th>Status</th>"}</tr></thead><tbody id="tb"></tbody></table></div>`;
+  const draw = () => {
+    const q = $("q").value.toLowerCase(), st = $("st").value;
+    const list = rows.filter(r => (!q || JSON.stringify(r).toLowerCase().includes(q)) && (!st || r.status === st));
+    $("tb").innerHTML = list.map(r => isJobs
+      ? `<tr data-open="jobs:${esc(r.id)}"><td><b>${esc(r.title)}</b><div class="sub">${esc(r.location)} · ${esc(r.salary || "")}</div></td><td class="hide-m">${esc(DIV[r.division] || r.division || "")}</td><td>${apps.filter(a => String(a.job_id) === String(r.id)).length}</td><td class="hide-m">${when(r.created_at)}</td><td>${pill(r.status)}</td></tr>`
+      : `<tr data-open="posts:${esc(r.id)}"><td><b>${esc(r.title)}</b><div class="sub">${esc(r.excerpt || "").slice(0, 90)}</div></td><td class="hide-m">${esc(r.category || "")}</td><td class="hide-m">${when(r.published_at)}</td><td>${pill(r.status)}</td></tr>`).join("") || `<tr><td colspan="5"><div class="empty">Nothing here yet.</div></td></tr>`;
+  };
+  $("q").oninput = $("st").oninput = draw; $("add").onclick = () => editContent(t, null); draw();
+}
+
+const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+async function editContent(t, id) {
+  const r = id ? (await load(t)).find(x => String(x.id) === String(id)) || {} : {};
+  const isJobs = t === "jobs", v = k => esc(r[k] == null ? "" : r[k]);
+  const divOpts = Object.entries(DIV).filter(([k]) => k !== "other").map(([k, n]) => `<option value="${k}"${r.division === k ? " selected" : ""}>${n}</option>`).join("");
+  const sel = (name, opts, cur) => `<select name="${name}">${opts.map(o => `<option${cur === o ? " selected" : ""}>${o}</option>`).join("")}</select>`;
+  const body = isJobs ? `
+    <label class="full">Job title<input name="title" required value="${v("title")}"></label>
+    <label>Industry<select name="division" required><option value="">Choose</option>${divOpts}</select></label>
+    <label>Reference <small>optional</small><input name="ref" value="${v("ref")}"></label>
+    <label>Location <small>town and state, or city</small><input name="location" required value="${v("location")}"></label>
+    <label>Country${sel("country", ["Australia", "Germany", "Ireland", "Netherlands", "United Kingdom", "Other"], r.country || "Australia")}</label>
+    <label>Employment type${sel("work_type", ["Full time", "Part time", "Contract", "Casual"], r.work_type || "Full time")}</label>
+    <label>Salary <small>as shown to candidates</small><input name="salary" value="${v("salary")}" placeholder="$90k–$100k"></label>
+    <label class="check full"><input type="checkbox" name="visa_sponsorship"${r.visa_sponsorship ? " checked" : ""}> Visa sponsorship available</label>
+    <label class="full">Short summary <small>shown in search results</small><textarea name="summary" style="min-height:70px" required>${v("summary")}</textarea></label>
+    <label class="full">Full description <small>leave a blank line between sections; start a line with "- " for a bullet point</small><textarea name="description" style="min-height:260px">${v("description")}</textarea></label>
+    <label>Status${sel("status", ["published", "draft", "closed"], r.status || "draft")}</label>`
+  : `
+    <label class="full">Title<input name="title" required value="${v("title")}"></label>
+    <label>Web address <small>letters, numbers and dashes</small><input name="slug" value="${v("slug")}" placeholder="made from the title"></label>
+    <label>Category${sel("category", ["Employers", "Candidates", "Migration", "News"], r.category || "News")}</label>
+    <label class="full">Image address <small>optional, e.g. assets/img/news-1.jpg or a full https:// link</small><input name="image_url" value="${v("image_url")}"></label>
+    <label class="full">Summary <small>shown on the news page</small><textarea name="excerpt" style="min-height:70px">${v("excerpt")}</textarea></label>
+    <label class="full">Article <small>leave a blank line between paragraphs; a short line on its own becomes a heading; "- " makes a bullet point</small><textarea name="body" style="min-height:300px" required>${v("body")}</textarea></label>
+    <label>Status${sel("status", ["published", "draft"], r.status || "draft")}</label>
+    <label>Publish date<input name="published_at" type="date" value="${(r.published_at || new Date().toISOString()).slice(0, 10)}"></label>`;
+  drawer(`<div class="dhead"><h2>${id ? "Edit" : "New"} ${isJobs ? "job" : "article"}</h2><button class="x" aria-label="Close">×</button></div>
+  <form class="form" id="cform">${body}</form>
+  <div class="actions">${id ? `<span style="display:flex;gap:8px"><button class="btn bad" id="cdel">Delete</button>${isJobs ? '<button class="btn" id="cdup">Duplicate</button>' : ""}<a class="btn" target="_blank" href="${isJobs ? "job.html?id=" + encodeURIComponent(r.id) : "post.html?slug=" + encodeURIComponent(r.slug)}">View</a></span>` : "<span></span>"}<button class="btn pri" id="csave">Save</button></div>`);
+  const f = $("cform");
+  const collect = () => { const o = {}; new FormData(f).forEach((val, k) => o[k] = typeof val === "string" ? val.trim() : val);
+    if (isJobs) o.visa_sponsorship = !!f.elements.visa_sponsorship.checked;
+    else { o.slug = slugify(o.slug || o.title); o.published_at = o.published_at ? new Date(o.published_at + "T09:00:00").toISOString() : new Date().toISOString(); }
+    return o; };
+  $("csave").onclick = async () => { if (!f.reportValidity()) return; try { await A.admin.save(t, { ...(id ? { id } : {}), ...collect() }); await load(t, true); closeDrawer(); render(); toast("Saved"); } catch (e) { toast(e.message); } };
+  if ($("cdel")) $("cdel").onclick = async () => { if (!confirm("Delete this permanently? (To hide it instead, set the status to draft or closed.)")) return; try { await A.admin.remove(t, id); await load(t, true); closeDrawer(); render(); toast("Deleted"); } catch (e) { toast(e.message); } };
+  if ($("cdup")) $("cdup").onclick = async () => { try { const o = collect(); o.title += " (copy)"; o.status = "draft"; await A.admin.save(t, o); await load(t, true); closeDrawer(); render(); toast("Copied as a draft"); } catch (e) { toast(e.message); } };
+}
+
+function help(m) {
+  m.innerHTML = `<div class="top"><h1>Help</h1></div><div class="help">
+  <div class="panel"><h2>Adding a job</h2><ol><li>Open <b>Jobs</b> and click <b>Add a job</b>.</li><li>Fill in the details. Write the description in plain text: leave a blank line between sections and start lines with "- " for bullet points.</li><li>Set the status to <b>published</b> to show it on the website, or <b>draft</b> to keep working on it.</li><li>When a job is filled, change its status to <b>closed</b>. It disappears from the website but you keep its applications.</li></ol></div>
+  <div class="panel"><h2>Handling applications and enquiries</h2><ul><li>New items show a yellow number in the menu.</li><li>Click any row to see the details, download the resume, add private notes and change the status (new, contacted, shortlisted, placed, closed).</li><li>Use <b>Export CSV</b> to open the list in Excel or Google Sheets.</li></ul></div>
+  <div class="panel"><h2>News and guides</h2><p>Click <b>Write an article</b>. A short line on its own becomes a heading, "- " makes a bullet point. Publish when it's ready.</p></div>
+  <div class="panel"><h2>Adding another staff member</h2><p>Ask your website developer to add their email as an administrator. Each person gets their own password.</p></div>
+  <div class="panel"><h2>Privacy</h2><p>Resumes and enquiries contain personal information. Only download what you need, delete old records you no longer need, and never share your password.</p></div></div>`;
+}
+
+/* ---------- sign in ---------- */
+async function showApp(u) { $("login").hidden = true; $("app").hidden = false; $("who").textContent = u.email; $("main").innerHTML = '<div class="empty">Loading…</div>'; await reloadAll(); render(); }
+$("loginForm").addEventListener("submit", async e => { e.preventDefault(); const f = e.target; $("loginMsg").className = "msg"; $("loginMsg").textContent = "";
+  try { const u = await A.admin.signIn(f.email.value.trim(), f.password.value); showApp(u); } catch (err) { $("loginMsg").className = "msg err"; $("loginMsg").textContent = err.message; } });
+$("forgot").onclick = async () => { const em = $("loginForm").email.value.trim(); if (!em) { $("loginMsg").className = "msg err"; $("loginMsg").textContent = "Type your email address above first."; return; }
+  await A.admin.resetPassword(em); $("loginMsg").className = "msg ok"; $("loginMsg").textContent = A.live ? "If that email has an account, a reset link is on its way." : "Demo mode: password resets work once the database is connected."; };
+$("resetForm").addEventListener("submit", async e => { e.preventDefault(); try { await A.admin.updatePassword(e.target.pw.value); history.replaceState(null, "", "admin.html"); const u = await A.admin.user(); if (u) showApp(u); else location.reload(); } catch (err) { $("resetMsg").className = "msg err"; $("resetMsg").textContent = err.message; } });
+$("logout").onclick = async () => { await A.admin.signOut(); location.reload(); };
+$("resetDemo").onclick = () => { if (confirm("Clear all demo data in this browser and restore the samples?")) { A.admin.resetDemo(); location.reload(); } };
+
+(async () => {
+  if (!A.live) $("demoBar").hidden = false;
+  const recovery = /type=recovery/.test(location.hash);
+  let u = null; try { u = await A.admin.user(); } catch (e) {}
+  if (recovery && A.live) { $("login").hidden = false; $("loginForm").hidden = true; $("resetForm").hidden = false; return; }
+  if (u) showApp(u); else $("login").hidden = false;
+})();
+})();
+</script>
+</body>
+</html>

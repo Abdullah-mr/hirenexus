@@ -133,7 +133,7 @@ def page(d):
     <p class="dname">{hexicon(d)}<span>AWR {d["name"]}</span></p>
     <h1>{d["h1"]}</h1>
     <p class="lead">{d["sub"]}</p>
-    <div class="ctas" style="margin-top:28px"><a class="btn pri" href="index.html#employers">{d["cta"]}</a><a class="btn ghost" href="#jobs" style="color:#fff">Browse jobs</a></div>
+    <div class="ctas" style="margin-top:28px"><a class="btn pri" href="submit-vacancy.html">{d["cta"]}</a><a class="btn ghost" href="#jobs" style="color:#fff">Browse jobs</a></div>
   </div>
 </header>
 <section class="band soft">
@@ -163,8 +163,8 @@ def page(d):
 </section>
 <section class="band" id="jobs">
   <div class="wrap">
-    <div class="head"><h2>Latest {d["name"].lower()} jobs</h2><a class="btn ghost" href="index.html#jobs">View all jobs</a></div>
-    <div class="jobs dj">{jobs}</div>
+    <div class="head"><h2>Latest {d["name"].lower()} jobs</h2><a class="btn ghost" href="jobs.html?division={d["key"]}">View all jobs</a></div>
+    <div class="jlist" data-division="{d["key"]}"><div class="empty">Loading jobs…</div></div>
   </div>
 </section>
 <section class="band soft">

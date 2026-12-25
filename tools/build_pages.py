@@ -3,6 +3,7 @@ Run from the repo root:  python3 tools/build_pages.py
 Edit NAV, FOOTER or the page content below, then re-run."""
 import re, pathlib
 from divisions import DIVS, menu_item, page as div_page
+from site_pages import PAGES2, SECTIONS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 HEAD = '''<!doctype html>
@@ -31,21 +32,26 @@ def LOGO_HTML(bg):
 ABOUT = [("about-us.html", "About us"), ("about-capabilities.html", "Our capabilities"), ("about-team.html", "Our team"),
          ("about-mission.html", "Our mission and values"), ("about-testimonials.html", "Client testimonials")]
 
+CARET = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+SECTION_OF = {fn: sec for fn, _, _, sec, _ in PAGES2}
+
+def dd(label, items, current, on, wide=False):
+    sub = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}>{t}</a>' for u, t in items)
+    return f'<div class="dd"><button type="button"{' class="on"' if on else ''} aria-expanded="false">{label} {CARET}</button><div class="dd-menu{" wide" if wide else ""}">{sub}</div></div>'
+
 def nav(h, current=""):
-    sub = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}>{t}</a>' for u, t in ABOUT)
-    act = ' class="on"' if current.startswith("about") else ''
-    ract = ' class="on"' if current.startswith("recruitment") else ''
+    sec = SECTION_OF.get(current, "")
     rsub = "".join(menu_item(d, current) for d in DIVS)
+    rdd = f'<div class="dd"><button type="button"{' class="on"' if current.startswith("recruitment") else ''} aria-expanded="false">Recruitment {CARET}</button><div class="dd-menu wide">{rsub}</div></div>'
     return f'''<nav id="nav">
   <div class="nav">
-    <a class="logo" href="{h or 'index.html'}#top" aria-label="Aussie Worldwide Recruitment home">{LOGO_HTML("#152956")}</a>
+    <a class="logo" href="index.html#top" aria-label="Aussie Worldwide Recruitment home">{LOGO_HTML("#152956")}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="links" id="navLinks">
-      <div class="dd"><button type="button"{act} aria-expanded="false">About us <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="dd-menu">{sub}</div></div>
-      <div class="dd"><button type="button"{ract} aria-expanded="false">Recruitment <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="dd-menu wide">{rsub}</div></div><a href="{h}#migration">Migration</a><a href="{h}#employers">Employers</a><a href="{h}#jobs">Candidates</a><a href="{h}#news">Resources</a><a href="{h}#contact">Contact</a>
-      <a class="btn pri m-only" href="{h}#employers">Submit a vacancy</a>
+      {dd("About us", ABOUT, current, current.startswith("about"))}{rdd}{dd("Migration", SECTIONS["Migration"], current, sec == "Migration")}{dd("Employers", SECTIONS["Employers"], current, sec == "Employers")}{dd("Candidates", SECTIONS["Candidates"], current, sec == "Candidates")}{dd("Resources", SECTIONS["Resources"], current, sec == "Resources")}<a href="contact.html"{' class="on" aria-current="page"' if current == "contact.html" else ''}>Contact</a>
+      <a class="btn pri m-only" href="submit-vacancy.html">Submit a vacancy</a>
     </div>
-    <a class="btn pri d-only" href="{h}#employers">Submit a vacancy</a>
+    <a class="btn pri d-only" href="submit-vacancy.html">Submit a vacancy</a>
   </div>
 </nav>'''
 
@@ -57,16 +63,21 @@ def footer(h):
         <p style="font-size:15px">Australian-based recruitment and skilled migration, placing skilled people with employers across Australia and Europe.</p>
         <p style="font-size:15px;margin-top:12px">Inside Australia 1300 555 555<br>Outside Australia +61 2 5550 1234<br>hello@aussieworldwiderecruitment.com</p></div>
       <div><h4>About us</h4><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for u, t in ABOUT)}</ul></div>
-      <div><h4>Employers</h4><ul><li><a href="{h}#employers">Submit a vacancy</a></li><li><a href="{h}#divisions">Specialisations</a></li><li><a href="{h}#migration">Sponsor a worker</a></li><li><a href="{h}#employers">Executive search</a></li></ul></div>
-      <div><h4>Candidates</h4><ul><li><a href="{h}#jobs">Search jobs</a></li><li><a href="{h}#jobs">Submit resume</a></li><li><a href="{h}#jobs">Job alerts</a></li><li><a href="{h}#migration">Visa assessment</a></li></ul></div>
+      <div><h4>Employers</h4><ul><li><a href="submit-vacancy.html">Submit a vacancy</a></li><li><a href="employers.html">Recruitment services</a></li><li><a href="migration-employer-sponsored.html">Sponsor a worker</a></li><li><a href="executive-search.html">Executive search</a></li><li><a href="employer-faqs.html">Employer FAQs</a></li></ul></div>
+      <div><h4>Candidates</h4><ul><li><a href="jobs.html">Search jobs</a></li><li><a href="submit-resume.html">Submit resume</a></li><li><a href="job-alerts.html">Job alerts</a></li><li><a href="visa-assessment.html">Free visa assessment</a></li><li><a href="jobseeker-faqs.html">Jobseeker FAQs</a></li></ul></div>
     </div>
-    <p class="offices">Offices in Sydney (head office), Adelaide and Perth · Facebook · LinkedIn · Instagram · YouTube · TikTok</p>
+    <p class="offices"><a href="contact.html">Offices in Sydney (head office), Adelaide and Perth</a> · <a href="migration.html">Migration services</a> · <a href="news.html">News and guides</a> · Facebook · LinkedIn · Instagram · YouTube · TikTok</p>
     <div class="scam"><b style="color:#fff">Scam alert.</b> We never ask candidates to pay for a job offer. If someone contacts you claiming to be from <span data-brand>Aussie Worldwide Recruitment</span> and asks for money, call us before you reply.</div>
-    <div class="legal"><span>© 2026 <span data-brand>Aussie Worldwide Recruitment</span>. Registered migration agent number (MARN) to be added.</span><span>Terms · Privacy · Disclaimer · Sitemap</span></div>
+    <div class="legal"><span>© 2026 <span data-brand>Aussie Worldwide Recruitment</span>. Registered migration agent number (MARN) to be added.</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="code-of-conduct.html">Code of conduct</a> · <a href="sitemap.html">Sitemap</a> · <a href="admin.html">Staff login</a></span></div>
   </div>
 </footer>'''
 
-COMMON_JS = '''<script src="assets/site.js"></script>
+COMMON_JS = '''<script src="assets/config.js"></script>
+<script src="assets/seed.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/pages.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/forms.js" defer></script>
 <script src="assets/chat.js" defer></script>'''
 
 def page_hero(title, lead, img, crumb):
@@ -83,7 +94,7 @@ def cta():
     return '''<section class="band cta">
   <div class="wrap">
     <div><h2>Talk to our team</h2><p style="margin-top:14px;font-size:18px">Tell us about the role you need to fill or the visa you're considering, and the right specialist will be in touch.</p></div>
-    <div class="ctas"><a class="btn pri" href="index.html#employers">Submit a vacancy</a><a class="btn ghost" href="index.html#contact">Ask about sponsorship</a></div>
+    <div class="ctas"><a class="btn pri" href="submit-vacancy.html">Submit a vacancy</a><a class="btn ghost" href="visa-assessment.html">Free visa assessment</a></div>
   </div>
 </section>'''
 
@@ -135,8 +146,8 @@ cap = f'''{page_hero("How we work and what we guarantee", "Recruitment and migra
 </section>
 <section class="band">
   <div class="wrap two">
-    <a class="act" href="index.html#employers"><i class="pi">{ico('<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6"/>')}</i><div><h3>Looking to hire?</h3><p>Tell us what roles you need filled.</p><b>Submit your vacancy →</b></div></a>
-    <a class="act" href="index.html#contact"><i class="pi">{ico('<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>')}</i><div><h3>Need migration advice?</h3><p>Talk to us about employer sponsorship and visa options.</p><b>Ask about sponsorship →</b></div></a>
+    <a class="act" href="submit-vacancy.html"><i class="pi">{ico('<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6"/>')}</i><div><h3>Looking to hire?</h3><p>Tell us what roles you need filled.</p><b>Submit your vacancy →</b></div></a>
+    <a class="act" href="contact.html"><i class="pi">{ico('<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>')}</i><div><h3>Need migration advice?</h3><p>Talk to us about employer sponsorship and visa options.</p><b>Ask about sponsorship →</b></div></a>
   </div>
 </section>'''
 
@@ -226,7 +237,7 @@ tst = f'''{page_hero("What our clients say", "Employers, candidates and visa app
 services = [
   ("Recruitment for employers", "We find qualified local and international candidates for employers across specialist industries, first in Australia and also across Europe.", "assets/img/path-employers.jpg", "recruitment-engineering.html", "See our divisions"),
   ("Employer migration services", "Our registered migration agents help Australian businesses with sponsorship, skilled visas, labour agreements and pathways to permanent residence.", "assets/img/banner-sponsor.jpg", "recruitment-migration.html", "Sponsor a worker"),
-  ("Migration for individuals and families", "We help people and their families understand their Australian visa options and guide them through each step with registered migration advice.", "assets/img/path-visa.jpg", "index.html#migration", "Check my visa options"),
+  ("Migration for individuals and families", "We help people and their families understand their Australian visa options and guide them through each step with registered migration advice.", "assets/img/path-visa.jpg", "visa-assessment.html", "Check my visa options"),
 ]
 more = [("about-capabilities.html", "Our capabilities", "How we work, our timelines and our replacement guarantee.", "assets/img/step-1.jpg"),
         ("about-team.html", "Our team", "The recruiters and registered migration agents behind every placement.", "assets/img/gal-2.jpg"),
@@ -237,7 +248,7 @@ aboutus = f'''{page_hero("About <span data-brand>Aussie Worldwide Recruitment</s
   <div class="wrap split">
     <div><p class="kick">Who we are</p><h2>Recruitment and migration, from one trusted team</h2>
       <p class="big"><span data-brand>Aussie Worldwide Recruitment</span> is a recruitment and migration agency based in Australia. We help employers find skilled local and international talent, support businesses with employer-sponsored migration, and help individuals and families with Australian visas. Australia is our home market, and we also recruit for employers across Europe.</p>
-      <div class="ctas" style="margin-top:24px"><a class="btn pri" href="index.html#employers">Hire with us</a><a class="btn ghost" href="index.html#contact">Contact our team</a></div></div>
+      <div class="ctas" style="margin-top:24px"><a class="btn pri" href="submit-vacancy.html">Hire with us</a><a class="btn ghost" href="contact.html">Contact our team</a></div></div>
     <div class="pic"><img src="assets/img/news-1.jpg" alt="Our team presenting to clients" loading="lazy"></div>
   </div>
 </section>
@@ -292,7 +303,16 @@ def main():
         fn = f"recruitment-{d['key']}.html"
         html = HEAD.format(title=f"AWR {d['name']} | {d['h1']}", desc=d["sub"]) + nav("index.html", fn) + "\n<main>\n" + div_page(d) + "\n" + cta() + "\n</main>\n" + footer("index.html") + "\n" + COMMON_JS + "\n</body>\n</html>\n"
         (ROOT / fn).write_text(html)
-    print("built", ", ".join(p[0] for p in PAGES))
+    for fn, title, desc, sec, body in PAGES2:
+        tail = "" if fn in ("job.html", "post.html", "jobs.html", "news.html") else "\n" + cta()
+        html = HEAD.format(title=f"{title} | Aussie Worldwide Recruitment", desc=desc) + nav("index.html", fn) + "\n<main>\n" + body + tail + "\n</main>\n" + footer("index.html") + "\n" + COMMON_JS + "\n</body>\n</html>\n"
+        (ROOT / fn).write_text(html)
+    groups = [("Home", [("index.html", "Home")]), ("About us", ABOUT), ("Recruitment", [(f"recruitment-{d['key']}.html", "AWR " + d["name"]) for d in DIVS])]
+    groups += [(k, v) for k, v in SECTIONS.items()] + [("Employers (all)", [(f, t) for f, t, _, s2, _ in PAGES2 if s2 == "Employers"]), ("Contact and legal", [(f, t) for f, t, _, s2, _ in PAGES2 if s2 in ("Contact", "")])]
+    sm = '<header class="phero band"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / <span>Sitemap</span></p><h1>Sitemap</h1><p class="lead">Every page on this website.</p></div></header><section class="band"><div class="wrap sitemap">'
+    sm += "".join(f'<section><h2>{g}</h2><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in items) + '</ul></section>' for g, items in groups) + '</div></section>'
+    (ROOT / "sitemap.html").write_text(HEAD.format(title="Sitemap | Aussie Worldwide Recruitment", desc="All pages on the Aussie Worldwide Recruitment website.") + nav("index.html", "sitemap.html") + "\n<main>\n" + sm + "\n</main>\n" + footer("index.html") + "\n" + COMMON_JS + "\n</body>\n</html>\n")
+    print("built", len(PAGES) + len(DIVS) + len(PAGES2) + 1, "pages")
 
 if __name__ == "__main__":
     main()

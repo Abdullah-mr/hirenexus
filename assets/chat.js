@@ -3,8 +3,9 @@
    which opens in the visitor's email app addressed to ENQUIRY_EMAIL.
    Edit the settings and answers below; everything else is layout. */
 (() => {
-const ENQUIRY_EMAIL = "hello@aussieworldwiderecruitment.com"; /* where enquiries go */
-const PHONE_AU = "1300 555 555", PHONE_INTL = "+61 2 5550 1234";   /* placeholders until real numbers are supplied */
+const CFG = window.AWR_CONFIG || {};   /* email and phone numbers are set in assets/config.js */
+const ENQUIRY_EMAIL = CFG.enquiryEmail || "hello@aussieworldwiderecruitment.com";
+const PHONE_AU = CFG.phoneAU || "1300 555 555", PHONE_INTL = CFG.phoneIntl || "+61 2 5550 1234";
 const BOT_NAME = "AWR Assistant";
 
 const DIVS = [
@@ -165,8 +166,15 @@ function finishEnquiry() {
   const rows = [["Enquiry type", d.type], ["Name", d.name], ["Email", d.email], ["Phone", d.phone || "Not given"], ["Message", d.msg]];
   const body = rows.map(r => r[0] + ": " + r[1]).join("\n") + "\n\nSent from the website chat (" + location.pathname.split("/").pop() + ")";
   const href = "mailto:" + ENQUIRY_EMAIL + "?subject=" + encodeURIComponent("Website enquiry: " + d.type + ", " + d.name) + "&body=" + encodeURIComponent(body);
-  say("Thanks, " + esc(d.name.split(" ")[0]) + ". Here's your enquiry:<div class=\"awr-sum\">" + rows.map(r => "<div><b>" + r[0] + ":</b> " + esc(r[1])).join("</div>") + "</div></div>Press <b>Send enquiry</b> to send it from your email app. Our team will reply to " + esc(d.email) + ".", [
-    { label: "Send enquiry", pri: true, go: () => { location.href = href; say("Your email app should open with the enquiry ready to send. If it didn't, email " + L(ENQUIRY_EMAIL, "mailto:" + ENQUIRY_EMAIL) + " or call " + PHONE_AU + ".", ["main"]); } },
+  say("Thanks, " + esc(d.name.split(" ")[0]) + ". Here's your enquiry:<div class=\"awr-sum\">" + rows.map(r => "<div><b>" + r[0] + ":</b> " + esc(r[1])).join("</div>") + "</div></div>Press <b>Send enquiry</b> and our team will reply to " + esc(d.email) + ".", [
+    { label: "Send enquiry", pri: true, go: async () => {
+      const live = window.AWR && window.AWR.live;
+      if (!live) { location.href = href; say("Your email app should open with the enquiry ready to send. If it didn't, email " + L(ENQUIRY_EMAIL, "mailto:" + ENQUIRY_EMAIL) + " or call " + PHONE_AU + ".", ["main"]); return; }
+      try {
+        await window.AWR.submit("enquiries", { kind: "chat", name: d.name, email: d.email, phone: d.phone || null, subject: d.type, message: d.msg, source_page: location.pathname.split("/").pop() || "index.html" });
+        say("Sent. Thank you! Our team will be in touch at " + esc(d.email) + " soon.", ["main"]);
+      } catch (e) { location.href = href; say("Something went wrong sending it here, so your email app should open with the enquiry ready instead. You can also call " + PHONE_AU + ".", ["main"]); }
+    } },
     { label: "Start again", go: () => startEnquiry(d.type) },
     { label: "Back to start", go: () => topic("main") }
   ]);
