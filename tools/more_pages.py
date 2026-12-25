@@ -168,7 +168,7 @@ for dk, occs in OCC.items():
 hub = hero("Hire by job type", "Specialist recruitment for more than 100 occupations across our divisions. Choose a role to see how we can help.", "assets/img/path-employers.jpg", [("Employers", "employers.html"), ("Hire by job type", "")], HIRE_SUB, "hire.html")
 hub += band('<div class="occ-groups">' + "".join(f'<section><h2><a href="recruitment-{dk}.html">AWR {DNAME[dk]}</a></h2><ul>' + "".join(f'<li><a href="hire-{slugify(o)}.html">{o}</a></li>' for o, _ in occs) + '</ul></section>' for dk, occs in OCC.items() if occs) + '</div>'
   + '<p class="notice" style="margin-top:28px">Don\'t see your role? We recruit for many more occupations. <a href="submit-vacancy.html">Submit a vacancy</a> and tell us what you need.</p>')
-P.append(("hire.html", "Hire by job type", "Recruitment for more than 100 occupations in Australia and Europe.", "Employers", hub))
+P.append(("hire.html", "Hire by job type", "Recruitment for more than 100 occupations in Australia, Europe and around the world.", "Employers", hub))
 
 # ======================= COMPANY AND EMPLOYER EXTRAS =======================
 hot = hero("Free employer hotline", "Talk to an experienced consultant about a hard-to-fill role, salary levels or sponsorship options. There's no cost and no obligation.", "assets/img/path-employers.jpg", [("Employers", "employers.html"), ("Free employer hotline", "")], HIRE_SUB, "")
@@ -186,6 +186,16 @@ eu += band(f'''<div class="split"><div><h2>For employers in Europe</h2><p class=
 <div><h2>For candidates</h2><p class="big">Looking for work in Europe? Register your resume and tell us which countries interest you.</p>{ticks(["Roles in countries such as Germany, Ireland, the Netherlands and the United Kingdom", "Guidance on what employers look for", "Job alerts for new European roles"])}<p><a class="btn ghost" href="jobs.html?country=Germany">See jobs in Europe</a></p></div></div>
 <p class="notice" style="margin-top:28px"><b>Please note:</b> our migration advice covers Australian visas only. For work permits in Europe, the employer and the relevant national authorities or advisers handle the process. We'll point you to the right information.</p>''')
 P.append(("europe.html", "Recruitment in Europe", "Recruitment for employers and candidates in Europe.", "Employers", eu))
+
+gl = hero("Global recruitment", "Wherever your business is, and wherever the right person is, we can help. We recruit for employers in Australia, Europe and around the world.", "assets/img/gal-6.jpg", [("Employers", "employers.html"), ("Global recruitment", "")], HIRE_SUB, "")
+gl += band(head("Three markets, one team") + f'''<div class="vlib">
+<a class="vcard" href="employers.html"><span class="vchip">Australia</span><h3>Our home market</h3><p>Local and international recruitment for Australian employers, with visa sponsorship handled by our own migration team.</p><small>Recruitment in Australia →</small></a>
+<a class="vcard" href="europe.html"><span class="vchip">Europe</span><h3>Employers across Europe</h3><p>Skilled candidates for European employers in engineering, health, IT, trades, hospitality and more.</p><small>Recruitment in Europe →</small></a>
+<a class="vcard" href="submit-vacancy.html"><span class="vchip">Global</span><h3>New Zealand and beyond</h3><p>Employers in New Zealand, the Middle East, Asia and elsewhere can use our search, screening and shortlisting.</p><small>Submit a vacancy →</small></a></div>''')
+gl += band(f'''<div class="split"><div><h2>How global recruitment works</h2><ol class="vsteps"><li>Tell us about the role, the location and your timeline.</li><li>We search our international network and advertise where the best candidates are.</li><li>We interview, check skills and references, and send a shortlist.</li><li>We support offers and relocation planning, and for Australian roles our migration agents handle the visa.</li></ol></div>
+<div><h2>For candidates</h2><p class="big">Open to moving abroad? Register once and tell us which countries interest you. We'll contact you about roles that match.</p>{ticks(["Roles in Australia, Europe and other countries", "Honest advice about each role and location", "We never charge candidates for a job"])}<p><a class="btn pri" href="submit-resume.html">Submit your resume</a></p></div></div>
+<p class="notice" style="margin-top:28px"><b>Please note:</b> our migration advice covers Australian visas only. Outside Australia, the employer and the local authorities or advisers handle work permits. We'll help you find the right information.</p>''', soft=True)
+P.append(("global.html", "Global recruitment", "Recruitment for employers in Australia, Europe and around the world.", "Employers", gl))
 
 scam = hero("Scam alert", "Fake job offers and visa scams are common. Here's how to recognise them and how to check that you're really talking to us.", "assets/img/news-1.jpg", [("Resources", "resources.html"), ("Scam alert", "")], RES_SUB, "scam-alert.html")
 scam += band(f'''<div class="split"><div><h2>Warning signs</h2>{ticks(["You're asked to pay for a job, a job offer or visa sponsorship", "The offer arrives on a messaging app from someone you don't know", "The pay seems too good for the work described", "You're pressured to decide or pay quickly", "Someone guarantees a visa outcome", "The email address doesn't match our official website domain"])}</div>
@@ -216,14 +226,14 @@ for k, c, st in CITIES:
     b += band(f'<div class="split"><div><h2>Working in {c}</h2><p class="big">Employers in {c} regularly look for skilled people in health, trades, engineering, IT and hospitality.{regional}</p></div><div>{ticks(["Register your resume so we can match you with new roles", "Set up alerts for " + c, "Ask about visa sponsorship if you're overseas"])}</div></div>', soft=True)
     P.append((f"jobs-{k}.html", f"Jobs in {c}", f"Current jobs in {c}, {st}.", "Candidates", b))
 jc = hero("Jobs by city", "Browse roles by location across Australia.", "assets/img/path-jobseekers.jpg", [("Candidates", "candidates.html"), ("Jobs by city", "")], CAN_SUB2, "jobs-by-city.html")
-jc += band('<div class="vlib">' + "".join(f'<a class="vcard" href="jobs-{k}.html"><h3>{c}</h3><p>Jobs in {c} and across {st}.</p></a>' for k, c, st in CITIES) + f'<a class="vcard" href="europe.html"><h3>Europe</h3><p>Roles with employers in Europe.</p></a></div>')
+jc += band('<div class="vlib">' + "".join(f'<a class="vcard" href="jobs-{k}.html"><h3>{c}</h3><p>Jobs in {c} and across {st}.</p></a>' for k, c, st in CITIES) + f'<a class="vcard" href="europe.html"><h3>Europe</h3><p>Roles with employers in Europe.</p></a><a class="vcard" href="global.html"><h3>Worldwide</h3><p>Roles with employers in other countries.</p></a></div>')
 P.append(("jobs-by-city.html", "Jobs by city", "Browse jobs by location across Australia.", "Candidates", jc))
 
 PAGES3 = P
 
 NAV = {
  "Migration": MIG_SUB2 + VISA_TOOLS,
- "Employers": [("employers.html", "Overview"), ("submit-vacancy.html", "Submit a vacancy"), ("hire.html", "Hire by job type"), ("visa-employer-sponsorship.html", "Sponsor a worker"), ("executive-search.html", "Executive search"), ("employer-hotline.html", "Free employer hotline"), ("europe.html", "Recruitment in Europe"), ("employer-faqs.html", "Employer FAQs")],
+ "Employers": [("employers.html", "Overview"), ("submit-vacancy.html", "Submit a vacancy"), ("hire.html", "Hire by job type"), ("visa-employer-sponsorship.html", "Sponsor a worker"), ("executive-search.html", "Executive search"), ("employer-hotline.html", "Free employer hotline"), ("global.html", "Global recruitment"), ("europe.html", "Recruitment in Europe"), ("employer-faqs.html", "Employer FAQs")],
  "Candidates": [("jobs.html", "Search jobs"), ("jobs-by-city.html", "Jobs by city"), ("submit-resume.html", "Submit your resume"), ("job-alerts.html", "Job alerts"), ("guide-find-a-sponsor.html", "Find a sponsor"), ("jobseeker-faqs.html", "Jobseeker FAQs")],
  "Resources": [("resources.html", "Guides and resources"), ("news.html", "News"), ("visas.html", "Visa library"), ("scam-alert.html", "Scam alert"), ("careers.html", "Careers at AWR"), ("contact.html", "Contact us")],
 }

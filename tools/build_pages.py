@@ -62,10 +62,10 @@ def footer(h):
   <div class="wrap">
     <div class="fgrid">
       <div><a class="logo" href="{h or 'index.html'}#top">{LOGO_HTML("#1a408e")}</a>
-        <p style="font-size:15px">Australian-based recruitment and skilled migration, placing skilled people with employers across Australia and Europe.</p>
+        <p style="font-size:15px">Australian-based recruitment and skilled migration, placing skilled people with employers across Australia, Europe and around the world.</p>
         <p style="font-size:15px;margin-top:12px">Inside Australia 1300 555 555<br>Outside Australia +61 2 5550 1234<br>hello@aussieworldwiderecruitment.com</p></div>
       <div><h4>About us</h4><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for u, t in ABOUT)}</ul></div>
-      <div><h4>Employers</h4><ul><li><a href="submit-vacancy.html">Submit a vacancy</a></li><li><a href="employers.html">Recruitment services</a></li><li><a href="visa-employer-sponsorship.html">Sponsor a worker</a></li><li><a href="hire.html">Hire by job type</a></li><li><a href="employer-hotline.html">Free employer hotline</a></li><li><a href="europe.html">Recruitment in Europe</a></li><li><a href="employer-faqs.html">Employer FAQs</a></li></ul></div>
+      <div><h4>Employers</h4><ul><li><a href="submit-vacancy.html">Submit a vacancy</a></li><li><a href="employers.html">Recruitment services</a></li><li><a href="visa-employer-sponsorship.html">Sponsor a worker</a></li><li><a href="hire.html">Hire by job type</a></li><li><a href="employer-hotline.html">Free employer hotline</a></li><li><a href="global.html">Global recruitment</a></li><li><a href="employer-faqs.html">Employer FAQs</a></li></ul></div>
       <div><h4>Candidates</h4><ul><li><a href="jobs.html">Search jobs</a></li><li><a href="submit-resume.html">Submit resume</a></li><li><a href="job-alerts.html">Job alerts</a></li><li><a href="jobs-by-city.html">Jobs by city</a></li><li><a href="jobseeker-faqs.html">Jobseeker FAQs</a></li><li><a href="careers.html">Careers at AWR</a></li></ul></div>
       <div><h4>Migration</h4><ul><li><a href="visas.html">Visa library</a></li><li><a href="visa-assessment.html">Free visa assessment</a></li><li><a href="points-calculator.html">Points calculator</a></li><li><a href="eligibility-checker.html">Eligibility checker</a></li><li><a href="resources.html">Guides</a></li><li><a href="scam-alert.html">Scam alert</a></li></ul></div>
     </div>
@@ -114,14 +114,14 @@ steps = [
   ("Starting work", "We keep employer and candidate in step so the new starter arrives prepared and settles in quickly."),
   ("Ongoing support", "After placement we stay in touch, and give migration guidance as visas progress or renew."),
 ]
-why = ["Recruiters who specialise in key industries", "Based in Australia, recruiting for Australia and Europe", "Access to talent networks around the world",
+why = ["Recruiters who specialise in key industries", "Based in Australia, recruiting for Australia, Europe and the world", "Access to talent networks around the world",
        "Registered migration agents on our own team", "Recruitment, sponsorship and visas handled together",
        "Clear processes and an agreed replacement guarantee"]
-cap = f'''{page_hero("How we work and what we guarantee", "Recruitment and migration specialists working as one team, so employers in Australia and Europe can hire skilled people from anywhere with a single point of contact.", "assets/img/step-1.jpg", "Our capabilities")}
+cap = f'''{page_hero("How we work and what we guarantee", "Recruitment and migration specialists working as one team, so employers in Australia, Europe and around the world can hire skilled people from anywhere with a single point of contact.", "assets/img/step-1.jpg", "Our capabilities")}
 <section class="band">
   <div class="wrap split">
     <div><h2>Recruitment and migration, under one roof</h2>
-      <p class="big">Based in Australia, we help employers across Australia and Europe find skilled professionals locally and internationally. Australia is our home market: there, our specialist recruiters and in-house registered migration agents work side by side, so hiring, employer sponsorship and visa processing feel like one simple process. For European employers, the same recruiters source, screen and shortlist talent from our global network.</p></div>
+      <p class="big">Based in Australia, we help employers across Australia, Europe and around the world find skilled professionals locally and internationally. Australia is our home market: there, our specialist recruiters and in-house registered migration agents work side by side, so hiring, employer sponsorship and visa processing feel like one simple process. For European employers, the same recruiters source, screen and shortlist talent from our global network.</p></div>
     <div class="pic"><img src="assets/img/path-employers.jpg" alt="Employer and candidate shaking hands" loading="lazy"></div>
   </div>
 </section>
@@ -170,7 +170,7 @@ groups = [
  ("Recruitment consultants", "assets/img/path-jobseekers.jpg", [
    ("Recruitment Consultant", "Healthcare", "Places nurses, allied health professionals and medical staff with hospitals and care providers."),
    ("Recruitment Consultant", "Trades and construction", "Sources qualified tradespeople and site crews for builders and manufacturers."),
-   ("Recruitment Consultant", "International recruitment", "Finds and screens skilled candidates worldwide for employers in Australia and Europe."),
+   ("Recruitment Consultant", "International recruitment", "Finds and screens skilled candidates worldwide for employers in Australia, Europe and beyond."),
    ("Recruitment Consultant", "Executive search", "Handles senior and specialist appointments with discretion."),
  ]),
 ]
@@ -246,7 +246,7 @@ more = [("about-capabilities.html", "Our capabilities", "How we work, our timeli
         ("about-team.html", "Our team", "The recruiters and registered migration agents behind every placement.", "assets/img/gal-2.jpg"),
         ("about-mission.html", "Our mission and values", "What we're here to do and the principles that guide us.", "assets/img/banner-migrate.jpg"),
         ("about-testimonials.html", "Client testimonials", "What employers, candidates and visa clients say about us.", "assets/img/step-3.jpg")]
-aboutus = f'''{page_hero("About <span data-brand>Aussie Worldwide Recruitment</span>", "An Australian-based recruitment and migration agency connecting employers in Australia and Europe with skilled people from around the world.", "assets/img/path-employers.jpg", "Overview")}
+aboutus = f'''{page_hero("About <span data-brand>Aussie Worldwide Recruitment</span>", "An Australian-based recruitment and migration agency connecting employers in Australia, Europe and around the world with skilled people.", "assets/img/path-employers.jpg", "Overview")}
 <section class="band">
   <div class="wrap split">
     <div><p class="kick">Who we are</p><h2>Recruitment and migration, from one trusted team</h2>
@@ -279,8 +279,8 @@ aboutus = f'''{page_hero("About <span data-brand>Aussie Worldwide Recruitment</s
 </section>'''
 
 PAGES = [
-  ("about-us.html", "About us | Aussie Worldwide Recruitment", "Aussie Worldwide Recruitment is an Australian-based recruitment and migration agency recruiting for employers in Australia and Europe.", aboutus),
-  ("about-capabilities.html", "Our capabilities | Aussie Worldwide Recruitment", "How we recruit and support skilled workers for employers in Australia and Europe.", cap),
+  ("about-us.html", "About us | Aussie Worldwide Recruitment", "Aussie Worldwide Recruitment is an Australian-based recruitment and migration agency recruiting for employers in Australia, Europe and around the world.", aboutus),
+  ("about-capabilities.html", "Our capabilities | Aussie Worldwide Recruitment", "How we recruit and support skilled workers for employers in Australia, Europe and around the world.", cap),
   ("about-team.html", "Our team | Aussie Worldwide Recruitment", "Meet our recruitment consultants and registered migration agents.", team),
   ("about-mission.html", "Our mission and values | Aussie Worldwide Recruitment", "Our mission, core values and vision.", mission),
   ("about-testimonials.html", "Client testimonials | Aussie Worldwide Recruitment", "What employers, candidates and visa clients say about working with us.", tst),
@@ -294,7 +294,7 @@ def main():
         css.write_text(m.group(1) + (ROOT / "tools" / "extra.css").read_text())
         idx = idx.replace(m.group(0), "")
         idx = re.sub(r'^<title>.*?</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect"[^\n]*\n<link href="https://fonts[^\n]*\n',
-                     HEAD.format(title="Aussie Worldwide Recruitment | Recruitment and skilled migration", desc="Australian-based recruitment and skilled migration agency placing skilled professionals with employers across Australia and Europe."), idx, flags=re.S)
+                     HEAD.format(title="Aussie Worldwide Recruitment | Recruitment and skilled migration", desc="Australian-based recruitment and skilled migration agency placing skilled professionals with employers across Australia, Europe and around the world."), idx, flags=re.S)
         idx = idx.replace("</script>\n", "</script>\n" + COMMON_JS + "\n</body>\n</html>\n", 1) if idx.rstrip().endswith("</script>") else idx
     idx = re.sub(r"<nav( id=\"nav\")?>.*?</nav>", lambda _: nav(""), idx, flags=re.S)
     idx = re.sub(r"<footer class=\"band\">.*?</footer>", lambda _: footer(""), idx, flags=re.S)

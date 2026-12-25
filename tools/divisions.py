@@ -21,7 +21,7 @@ DIVS = [
   what="Specialist engineering and technical recruitment, with migration advice built in when the best candidate is overseas.",
   who="Recruiters who know engineering disciplines, registrations and project cycles, working side by side with registered migration agents.",
   how="We learn your project, technical requirements and team culture, then search, assess and shortlist engineers who can deliver.",
-  partner="Infrastructure, renewable energy, resources and manufacturing projects all need more engineers than the local market can supply. We help employers reach qualified engineers in Australia and abroad, and help engineering professionals build rewarding careers in Australia and Europe.",
+  partner="Infrastructure, renewable energy, resources and manufacturing projects all need more engineers than the local market can supply. We help employers reach qualified engineers in Australia and abroad, and help engineering professionals build rewarding careers in Australia, Europe and around the world.",
   globe="Alongside Australian projects, we recruit engineers for European employers in manufacturing, energy and infrastructure.",
   jobs=[("Electrical engineer, renewables", "Brisbane, QLD", "$120k–$140k", 1), ("Mechanical design engineer", "Adelaide, SA", "$105k–$125k", 0), ("Project engineer, infrastructure", "Munich, Germany", "€60k–€72k", 2)]),
  dict(key="automotive", name="Automotive", color="#f76b15", icon='<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',

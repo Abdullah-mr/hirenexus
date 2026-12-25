@@ -20,13 +20,13 @@ const L = (t, h) => `<a href="${h}">${t}</a>`;
 const T = {
   start: { text: "Hi, I'm the " + BOT_NAME + ". I can answer common questions or pass your enquiry to our team. What brings you here today?",
     opts: ["employer", "jobseeker", "visa", "divisions", "europe", "human"] },
-  employer: { text: "We recruit for employers across Australia and Europe. You tell us the role, we find and screen local and international candidates, and for Australian roles we can handle visa sponsorship too.",
+  employer: { text: "We recruit for employers across Australia, Europe and around the world. You tell us the role, we find and screen local and international candidates, and for Australian roles we can handle visa sponsorship too.",
     opts: ["process", "sponsor", "divisions", "enquiry:Employer"] },
   process: { text: "It works in three steps:<br><b>1.</b> Tell us what you need.<br><b>2.</b> We find and screen candidates.<br><b>3.</b> We manage the hiring and any visa support.<br>Most employers start by sending us the role details.",
     opts: ["enquiry:Employer", "sponsor", "main"] },
   sponsor: { text: "To sponsor an overseas worker in Australia, employers usually use the Skills in Demand visa (subclass 482) for temporary roles, the Employer Nomination Scheme (subclass 186) for permanent roles, the regional subclass 494, or a labour agreement. We help you choose the right one and prepare the application. See " + L("migration services", "index.html#migration") + ".",
     opts: ["enquiry:Employer", "visa", "main"] },
-  jobseeker: { text: "We place people in roles across Australia and Europe in eleven industries. You can " + L("browse current jobs", "index.html#jobs") + " or send us your details and the kind of work you're after. We never charge candidates for a job offer.",
+  jobseeker: { text: "We place people in roles across Australia, Europe and around the world in eleven industries. You can " + L("browse current jobs", "index.html#jobs") + " or send us your details and the kind of work you're after. We never charge candidates for a job offer.",
     opts: ["divisions", "visa", "enquiry:Jobseeker", "main"] },
   visa: { text: "We help with Australian visas, including:<br>• Employer sponsored: 482, 186, 494 and labour agreements<br>• Skilled: 189, 190 and 491<br>• Regional permanent: 191<br>• Other visas and general consulting<br>Every case is different, so our team checks your situation before advising. This chat is general information, not migration advice.",
     opts: ["enquiry:Visa applicant", "sponsor", "main"] },
@@ -38,7 +38,7 @@ const T = {
     opts: ["enquiry:", "main"] },
   scam: { text: "We never ask candidates to pay for a job offer. If someone claiming to be from us asks you for money, don't pay. Call us on " + PHONE_AU + " first.",
     opts: ["human", "main"] },
-  about: { text: "Aussie Worldwide Recruitment is an Australian-based recruitment and skilled migration agency. We connect skilled people with employers across Australia and Europe. " + L("Read more about us", "about-us.html") + ".",
+  about: { text: "Aussie Worldwide Recruitment is an Australian-based recruitment and skilled migration agency. We connect skilled people with employers across Australia, Europe and around the world. " + L("Read more about us", "about-us.html") + ".",
     opts: ["divisions", "human", "main"] },
   main: { text: "What else can I help with?", opts: ["employer", "jobseeker", "visa", "divisions", "europe", "human"] }
 };

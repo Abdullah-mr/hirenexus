@@ -174,7 +174,7 @@ assessment = hero("Free visa assessment", "Answer a few questions about yourself
 # ======================= EMPLOYERS =======================
 EMP_SUB = [("employers.html", "Overview"), ("submit-vacancy.html", "Submit a vacancy"), ("executive-search.html", "Executive search"), ("migration-employer-sponsored.html", "Sponsor a worker"), ("employer-faqs.html", "Employer FAQs")]
 divs_cards = '<div class="others">' + "".join(f'<a class="oth" href="recruitment-{d["key"]}.html">{hexicon(d)}<span>AWR {d["name"]}</span></a>' for d in DIVS) + '</div>'
-employers = hero("Recruitment for employers", "Skilled local and international staff for businesses in Australia and Europe, with Australian visa sponsorship handled by our own registered migration agents.", "assets/img/path-employers.jpg", [("Employers", "")], EMP_SUB, "employers.html") + band(head("How we can help") + cards([
+employers = hero("Recruitment for employers", "Skilled local and international staff for businesses in Australia, Europe and around the world, with Australian visa sponsorship handled by our own registered migration agents.", "assets/img/path-employers.jpg", [("Employers", "")], EMP_SUB, "employers.html") + band(head("How we can help") + cards([
   ("users", "Permanent recruitment", "Search, screening, interviews and reference checks for permanent roles in eleven industries.", "submit-vacancy.html", "Submit a vacancy"),
   ("globe", "International recruitment", "Access to skilled candidates worldwide when the local market can't supply the people you need.", "submit-vacancy.html", "Hire from overseas"),
   ("brief", "Visa sponsorship", "Sponsorship, nomination and visa applications prepared alongside recruitment.", "migration-employer-sponsored.html", "Sponsor a worker"),
@@ -233,7 +233,7 @@ empfaq = hero("Employer FAQs", "Answers to the questions employers ask us most o
 
 # ======================= CANDIDATES =======================
 CAN_SUB = [("candidates.html", "Overview"), ("jobs.html", "Search jobs"), ("submit-resume.html", "Submit your resume"), ("job-alerts.html", "Job alerts"), ("jobseeker-faqs.html", "Jobseeker FAQs")]
-candidates = hero("Jobs for skilled people", "Roles across Australia and Europe in eleven industries, with Australian visa support from our own migration agents.", "assets/img/path-jobseekers.jpg", [("Candidates", "")], CAN_SUB, "candidates.html") + band(head("Start here") + cards([
+candidates = hero("Jobs for skilled people", "Roles across Australia, Europe and around the world in eleven industries, with Australian visa support from our own migration agents.", "assets/img/path-jobseekers.jpg", [("Candidates", "")], CAN_SUB, "candidates.html") + band(head("Start here") + cards([
   ("search", "Search jobs", "Browse current roles by industry, location and visa sponsorship.", "jobs.html", "Search jobs"),
   ("upload", "Submit your resume", "Not seeing the right role? Send us your resume and we'll match you as jobs come in.", "submit-resume.html", "Submit resume"),
   ("bell", "Job alerts", "Get an email when new jobs in your industry and location are listed.", "job-alerts.html", "Set up alerts"),
@@ -248,7 +248,7 @@ candidates = hero("Jobs for skilled people", "Roles across Australia and Europe 
 <li><span class="n">5</span><h3>Moving and starting</h3><p>Practical tips for relocating and settling into your new job.</p></li>
 <li><span class="n">6</span><h3>Ongoing support</h3><p>We keep in touch after you start, and help with later visa steps.</p></li></ol>''', soft=True)
 
-jobs = hero("Search jobs", "Current roles in Australia and Europe. Use the filters to narrow your search.", "assets/img/path-jobseekers.jpg", [("Candidates", "candidates.html"), ("Search jobs", "")], CAN_SUB, "jobs.html") + band(f'''<div id="demoNote"></div>
+jobs = hero("Search jobs", "Current roles in Australia, Europe and around the world. Use the filters to narrow your search.", "assets/img/path-jobseekers.jpg", [("Candidates", "candidates.html"), ("Search jobs", "")], CAN_SUB, "jobs.html") + band(f'''<div id="demoNote"></div>
 <form class="jsearch" id="jobFilters" role="search">
 <input name="q" placeholder="Job title, skill or keyword" aria-label="Keyword">
 <select name="division" aria-label="Industry"><option value="">All industries</option>{DIV_OPTS}</select>
@@ -277,7 +277,7 @@ job = '''<header class="phero band">
 <label>Message <small>optional</small><textarea name="message" style="min-height:90px"></textarea></label>{CONSENT}
 <button class="btn pri" type="submit">Submit application</button>{status()}</form></div></aside></div>''')
 
-resume = hero("Submit your resume", "Not seeing the right role? Send your resume and our consultants will match you to suitable jobs as they come in.", "assets/img/path-jobseekers.jpg", [("Candidates", "candidates.html"), ("Submit your resume", "")], CAN_SUB, "submit-resume.html") + band(f'''<div class="formwrap"><aside><h2>Why register with us?</h2>{ticks(["Hear about roles before they're advertised", "Specialist consultants in eleven industries", "Opportunities in Australia and Europe", "Australian visa guidance from registered migration agents", "Free for candidates, always"])}
+resume = hero("Submit your resume", "Not seeing the right role? Send your resume and our consultants will match you to suitable jobs as they come in.", "assets/img/path-jobseekers.jpg", [("Candidates", "candidates.html"), ("Submit your resume", "")], CAN_SUB, "submit-resume.html") + band(f'''<div class="formwrap"><aside><h2>Why register with us?</h2>{ticks(["Hear about roles before they're advertised", "Specialist consultants in eleven industries", "Opportunities in Australia, Europe and worldwide", "Australian visa guidance from registered migration agents", "Free for candidates, always"])}
 <p class="notice"><b>We never charge candidates</b> for a job offer. If anyone asks you to pay, please <a href="contact.html">contact us</a>.</p></aside>
 <div class="formcard"><form class="form" data-table="applications">
 {CONTACT_FIELDS}<label>Where do you live now?<input name="location" required></label>
@@ -317,7 +317,7 @@ post = '''<header class="phero band"><img class="phero-bg" src="assets/img/news-
 
 # ======================= CONTACT =======================
 OFFICES = [("Sydney", "Head office", "Address to be confirmed", "New South Wales, Australia"), ("Adelaide", "Regional office", "Address to be confirmed", "South Australia"), ("Perth", "Regional office", "Address to be confirmed", "Western Australia")]
-contact = hero("Contact us", "Talk to our recruitment and migration team. We're based in Australia and recruit for employers across Australia and Europe.", "assets/img/gal-2.jpg", [("Contact", "")]) + band('''<div class="cards3">
+contact = hero("Contact us", "Talk to our recruitment and migration team. We're based in Australia and recruit for employers across Australia, Europe and around the world.", "assets/img/gal-2.jpg", [("Contact", "")]) + band('''<div class="cards3">
 <article class="card">''' + pi("phone") + '''<h3>Call us</h3><p>Inside Australia <a href="tel:1300555555" style="color:var(--cobalt);font-weight:600">1300 555 555</a><br>Outside Australia <a href="tel:+61255501234" style="color:var(--cobalt);font-weight:600">+61 2 5550 1234</a></p><p>Free employer hotline, Monday to Friday, 9am to 5pm (Sydney time).</p></article>
 <article class="card">''' + pi("chat") + '''<h3>Email us</h3><p><a href="mailto:hello@aussieworldwiderecruitment.com" style="color:var(--cobalt);font-weight:600">hello@aussieworldwiderecruitment.com</a></p><p>Or use the chat button at the bottom of any page.</p></article>
 <article class="card">''' + pi("brief") + '''<h3>Hiring?</h3><p>The quickest way to start is to send us the role details.</p><a class="go" href="submit-vacancy.html">Submit a vacancy →</a></article></div>''') + band(f'''<div class="formwrap"><aside><h2>Send us a message</h2><p>We reply to most enquiries within one business day.</p>
@@ -373,12 +373,12 @@ PAGES2 = [
  ("migration-other-visas.html", "Other visas", "Partner and family, student, visitor, working holiday, business and resident return visas.", "Migration", other),
  ("migration-consulting.html", "Immigration consulting", "Sponsor compliance, refusals and reviews, and migration strategy.", "Migration", consulting),
  ("visa-assessment.html", "Free visa assessment", "Find out which Australian visas might suit you.", "Migration", assessment),
- ("employers.html", "Recruitment for employers", "Skilled local and international staff for businesses in Australia and Europe.", "Employers", employers),
+ ("employers.html", "Recruitment for employers", "Skilled local and international staff for businesses in Australia, Europe and around the world.", "Employers", employers),
  ("submit-vacancy.html", "Submit a vacancy", "Tell us about your vacancy and a consultant will contact you.", "Employers", vacancy),
  ("executive-search.html", "Executive search", "Confidential searches for senior leaders and specialists.", "Employers", execsearch),
  ("employer-faqs.html", "Employer FAQs", "Answers to common questions from employers.", "Employers", empfaq),
- ("candidates.html", "Jobs for skilled people", "Jobs in Australia and Europe across eleven industries.", "Candidates", candidates),
- ("jobs.html", "Search jobs", "Search current jobs in Australia and Europe.", "Candidates", jobs),
+ ("candidates.html", "Jobs for skilled people", "Jobs in Australia, Europe and around the world across eleven industries.", "Candidates", candidates),
+ ("jobs.html", "Search jobs", "Search current jobs in Australia, Europe and around the world.", "Candidates", jobs),
  ("job.html", "Job details", "Job details and application.", "Candidates", job),
  ("submit-resume.html", "Submit your resume", "Register your resume with our recruitment team.", "Candidates", resume),
  ("job-alerts.html", "Job alerts", "Get emails about new jobs.", "Candidates", alerts),
