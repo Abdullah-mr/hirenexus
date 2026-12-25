@@ -155,8 +155,11 @@ const AWR = {
     async remove(table, id) {
       if (!LIVE) { dset(table, dget(table).filter(r => String(r.id) !== String(id))); return; }
       const db = await sb();
+      let path = null;
+      if (table === "applications") { const { data } = await db.from(T(table)).select("resume_path").eq("id", id).maybeSingle(); path = data && data.resume_path; }
       const { error } = await db.from(T(table)).delete().eq("id", id);
       if (error) throw new Error(error.message);
+      if (path) await db.storage.from(BUCKET).remove([path]); // also delete the uploaded resume file
     },
     async resumeUrl(path) {
       if (!LIVE || !path) return null;

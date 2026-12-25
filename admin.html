@@ -269,7 +269,7 @@ async function openItem(t, id) {
   ${t !== "subscribers" ? `<label>Status<select id="dst">${STATUSES.map(s => `<option${(r.status || "new") === s ? " selected" : ""}>${s}</option>`).join("")}</select></label>
   <label>Internal notes <small>only visible to staff</small><textarea id="dnotes">${esc(r.admin_notes || "")}</textarea></label>` : ""}
   <div class="actions"><button class="btn bad" id="ddel">Delete</button><span style="display:flex;gap:8px"><a class="btn" href="mailto:${esc(r.email)}">Reply by email</a>${t !== "subscribers" ? '<button class="btn pri" id="dsave">Save</button>' : ""}</span></div>`);
-  if ($("cv")) $("cv").onclick = async () => { const u = await A.admin.resumeUrl(r.resume_path); if (u) window.open(u, "_blank"); else toast(A.live ? "Resume not found" : "Demo mode: resumes are only stored once the database is connected"); };
+  if ($("cv")) $("cv").onclick = async () => { if (!A.live) return toast("Demo mode: resumes are only stored once the database is connected"); const w = window.open("", "_blank"); const u = await A.admin.resumeUrl(r.resume_path); if (u && w) w.location.href = u; else { if (w) w.close(); toast(u ? "Allow pop-ups to download the resume" : "Resume not found"); } };
   if ($("dsave")) $("dsave").onclick = async () => { try { await A.admin.save(t, { id: r.id, status: $("dst").value, admin_notes: $("dnotes").value }); await load(t, true); closeDrawer(); render(); toast("Saved"); } catch (e) { toast(e.message); } };
   $("ddel").onclick = async () => { if (!confirm("Delete this permanently?")) return; try { await A.admin.remove(t, r.id); await load(t, true); closeDrawer(); render(); toast("Deleted"); } catch (e) { toast(e.message); } };
 }

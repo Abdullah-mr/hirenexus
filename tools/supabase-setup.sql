@@ -121,7 +121,7 @@ do $$ declare t text; begin
 end $$;
 
 -- Visitors may only set the fields a form sends; status and notes always start fresh.
-create or replace function public.awr_reset_admin_fields() returns trigger language plpgsql as $$
+create or replace function public.awr_reset_admin_fields() returns trigger language plpgsql set search_path = public as $$
 begin
   if not public.awr_is_admin() then
     if tg_table_name <> 'awr_subscribers' then new.status := 'new'; new.admin_notes := null; end if;
@@ -136,7 +136,7 @@ do $$ declare t text; begin
   end loop;
 end $$;
 
-create or replace function public.awr_touch_updated_at() returns trigger language plpgsql as $$
+create or replace function public.awr_touch_updated_at() returns trigger language plpgsql set search_path = public as $$
 begin new.updated_at := now(); return new; end $$;
 drop trigger if exists awr_jobs_touch on public.awr_jobs;
 create trigger awr_jobs_touch before update on public.awr_jobs for each row execute function public.awr_touch_updated_at();
@@ -162,3 +162,7 @@ create policy "awr admins delete resumes" on storage.objects for delete to authe
 
 -- To make someone an administrator: create their user in Authentication > Users,
 -- then run:  insert into public.awr_admins (user_id) select id from auth.users where email = 'their@email.com';
+
+-- Hardening for projects set up before these lines were added (safe to re-run):
+alter function public.awr_reset_admin_fields() set search_path = public;
+alter function public.awr_touch_updated_at() set search_path = public;
